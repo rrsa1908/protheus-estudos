@@ -13,6 +13,8 @@ Responda sempre em português e chame o usuário de Robson.
 - appserver.ini: um ambiente, `ENVIRONMENT`. RootPath `C:\TOTVS\ERP\Protheus_Data`, StartPath `\system\`, SourcePath `C:\TOTVS\ERP\Protheus\apo\2510`, RPO custom `apo\mycustom.rpo`. Cópias: `appserver.ini.normal_exp2611` (normal) e `appserver.ini.excl_exp2611` (exclusivo: sem REST/jobs, para patch).
 - Portas: TCP/TDS **1257** (multiprotocolo) · SmartClient HTML **8099** (http://localhost:8099) · REST **8080** (`/rest`) · WebAgent 21021 · DBAccess **7890** · License Server Virtual 5555.
 - Banco: MSSQL local, database `TOTVS`, tabelas com sufixo `990` (Grupo **99 – TESTE**, Filial **01 – MATRIZ**). Para ler: `sqlcmd -S localhost -E -d TOTVS -W -Q "..."` (filtrar `D_E_L_E_T_=' '`).
+- Dicionário de dados: fica no banco **com o sufixo 990** (`SX2990`, `SX3990`, `SIX990`, `SX6990`...). As tabelas sem sufixo (`SX3` etc.) existem mas estão praticamente vazias (a `SX3` tem 7 registros). Use o sufixo 990 mesmo quando a skill `data-dictionary-lookup` mandar usar a tabela sem sufixo. Nos nomes de coluna, maiúsculas e minúsculas não fazem diferença no MSSQL.
+- Ativo Fixo: a SN1 (`SN1990`, 407 bens) é o cadastro; as contas contábeis e os valores de depreciação ficam na SN3.
 - Logs: `Protheus_Data\system\error.log` (erros de thread/REST), `appserver\webapp.log`, `DBaccess\dbconsole.log`. O `appserver\console.log` não é atualizado no modo `-console`.
 - Central de Diagnóstico: **Shift+F6** dentro de um módulo; menu ⋮ = Atualizar / Enviar dados / Sincronizar artefatos.
 
