@@ -80,6 +80,8 @@ Mostrar ao Robson a lista de fontes e perguntar se pode compilar. Depois, uma de
 | Consulta ao dicionário volta vazia | Tabela sem sufixo → usar `SX3990` etc. |
 | Compilação recusada por RPO em uso | REST/jobs ativos → ini exclusivo (com confirmação) |
 | "Compilou OK", mas a alteração não entrou | Patch aplicado com o VS Code já conectado: a sessão ficou presa ao RPO antigo. Reconectar o VS Code; o mais seguro é reiniciar o AppServer antes (com confirmação). Fonte: `estudos/blacktdn-protheus.md` |
+| Help `SEMPERM` ao incluir lançamento contábil (CTBA101/102) | Falta o acesso **191** no usuário ou no grupo (SIGACFG → CFGA510/CFGA520). Alterar só com pedido do Robson. Fonte: `estudos/protheusadvpl-site.md` |
+| AppServer não sobe: "Thread Priority … Notified finalization" | Porta ocupada → `netstat -ano \| findstr :1257` e `tasklist /svc \| findstr <PID>`. Atenção: o `appserver.exe` do License Server (`C:\TOTVS\TOTVSLicenseVirtual`) **não** é o do Protheus. Encerrar só com confirmação |
 | Rotina lenta em volume | Processamento linha a linha (RBAR) → carga em lote com SQL (`INSERT INTO ... SELECT`); em temporária sem `R_E_C_N_O_` automático, gerar `MAX(R_E_C_N_O_)+ROW_NUMBER()`. Fonte: `estudos/blacktdn-protheus.md` |
 | Relatório padrão sumiu na 2510 | Foi descontinuado → ver `estudos/github-protheus.md` (`jeanvga/relatorios-protheus-legado`) |
 | Contas dos bens (1208…) não existem no plano local | Pendência do estudo de Ativo Fixo → ver `estudos/ativo-fixo-protheus-local.md` |
@@ -89,5 +91,6 @@ Mostrar ao Robson a lista de fontes e perguntar se pode compilar. Depois, uma de
 - **TDN** (documentação oficial TOTVS): https://tdn.totvs.com
 - **Estudos locais:** `C:\TOTVS\estudos\` (Ativo Fixo, MILE, virada 2510, `github-protheus.md`).
 - **BlackTDN** (Naldo DJ): https://www.blacktdn.com.br. Lições resumidas em `estudos/blacktdn-protheus.md` e índice por assunto em `estudos/blacktdn-indice.md`. O `robots.txt` permite acesso. Pode ser lido para estudo, mas sem copiar os textos (são do autor). Os exemplos às vezes usam funções da biblioteca pessoal dele, que não são padrão.
+- **ProtheusAdvpl** (Adilio Costa): https://protheusadvpl.com.br. Pontos de entrada e ExecAuto por rotina, infraestrutura, fundamentos. Resumo em `estudos/protheusadvpl-site.md`. O `robots.txt` permite acesso; pelo PowerShell responde 406, então ler pelo navegador. Sem copiar os textos.
 - **Terminal de Informação** (Daniel Atilio): https://terminaldeinformacao.com. Tem fichas de tabelas (`/wp-content/tabelas/<alias>.php`), lista de parâmetros e artigos.
   **Só para o Robson ler no navegador.** O `robots.txt` do site bloqueia o Claude e outros robôs de IA: o Claude não deve acessar, coletar nem copiar o conteúdo.
