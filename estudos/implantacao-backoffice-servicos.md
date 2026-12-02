@@ -182,7 +182,7 @@ Cada módulo segue o mesmo formato: **papel no ERP → processo-alvo → integra
   - **Data de fechamento fiscal** (`MV_DATAFIS`, hoje **01/01/1980**) avançada após cada apuração.
   - Conciliação: impostos apurados = impostos contabilizados = guias pagas.
   - Revisão das retenções sofridas (títulos a receber com retenção × informes dos clientes).
-  - **Reforma tributária (IBS/CBS):** acompanhar na TDN as atualizações da 2510 para as fases de transição; planejar o teste em homologação antes de cada mudança legal.
+  - **Reforma tributária (IBS/CBS):** cálculo pelo Configurador de Tributos (`FISA170`), com regras por vigência, cClassTrib nos produtos e matriz de cenários. Detalhes, boas práticas e controles em [`configurador-tributos-reforma.md`](configurador-tributos-reforma.md). Integração com o TAF em [`taf-como-funciona.md`](taf-como-funciona.md).
 
 ### 4.10 Orçamentos (SIGAPCO)
 - **Papel:** orçamento por conta, centro de custo e projeto, com controle do realizado.

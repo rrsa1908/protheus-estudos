@@ -29,6 +29,7 @@ Responda sempre em português e chame o usuário de Robson.
 
 ## Estudos
 - Ativo Fixo: `C:\TOTVS\estudos\ativo-fixo-protheus-local.md`. Os bens usam contas de 10 dígitos (1208…) que não existem no plano local; isso precisa ser resolvido antes de contabilizar.
+- Configurador de Tributos (FISA170) e reforma tributária: `C:\TOTVS\estudos\configurador-tributos-reforma.md`. Estrutura (F2E tributo, F20–F26 perfis, F27 base, F28 alíquota, F2B regra, CJ2 escrituração, CKB cClassTrib), CBS/IBS passo a passo, RAD, cronograma 2026–2033, boas práticas e controles. Local: `MV_RTC55 = 01/01/2026` (reforma ativa), CBS/IBS ainda não cadastrados.
 - TAF (obrigações acessórias): `C:\TOTVS\estudos\taf-como-funciona.md`. Integração ERP→TAF (TSI pelo `S_T_A_M_P_`, Smart Schedule sem volta, Extrator), status e ciclo de vida dos eventos, períodos do Reinf, Reinf para serviços, Monitor de Eventos da reforma. Local: TAF nunca usado; ambientes de transmissão = 2 (testes): nunca mudar para 1.
 - **O2C de serviços** (estudo interno para implantações em clientes): `C:\TOTVS\estudos\o2c-servicos-blueprint.md`. Diagnóstico de base em `C:\TOTVS\tools\diagnostico\o2c_servicos.sql` (Q01–Q14, só leitura, `-f 65001 -v SUF= FIL= DATA=`). Skill `implantacao-o2c-servicos`.
 - Implantação do Backoffice para empresa de serviços: `C:\TOTVS\estudos\implantacao-backoffice-servicos.md`. Metodologia, mapa de integrações, módulos com prática de mercado e controles, fechamento mensal, SoD, matriz de controles, migração. Rotinas e parâmetros conferidos nos menus e no SX6990.
