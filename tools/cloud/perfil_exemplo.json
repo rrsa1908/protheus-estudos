@@ -1,0 +1,57 @@
+{
+  "perfil": "cliente-x-homolog",
+  "cliente": "Cliente X Ltda",
+  "tipoAmbiente": "homologacao",
+  "provedor": "TOTVS Cloud",
+  "observacao": "Copie para C:\\TOTVS\\cloud\\perfis\\<perfil>.json (fora do git) e preencha. NUNCA coloque senha aqui.",
+
+  "smartclientHtml": "https://cliente-x.exemplo.cloudtotvs.com.br:1234/webapp",
+
+  "appServer": {
+    "host": "cliente-x.exemplo.cloudtotvs.com.br",
+    "porta": 1234,
+    "secure": true,
+    "ambiente": "ENVIRONMENT",
+    "build": "7.00.240223P",
+    "release": "12.1.2510"
+  },
+
+  "rest": {
+    "url": "https://cliente-x.exemplo.cloudtotvs.com.br:4321/rest",
+    "testePath": "/"
+  },
+
+  "banco": {
+    "habilitado": false,
+    "tipo": "MSSQL",
+    "servidor": "",
+    "porta": 1433,
+    "banco": "",
+    "autenticacao": "SQL",
+    "somenteLeitura": true
+  },
+
+  "vpn": {
+    "necessaria": false,
+    "cliente": "",
+    "observacao": "Se exigir VPN, conecte antes de testar."
+  },
+
+  "empresa": {
+    "grupo": "01",
+    "filial": "01",
+    "sufixoTabelas": "010"
+  },
+
+  "regras": {
+    "permiteEscrita": false,
+    "permiteCompilar": false,
+    "permiteAplicarPatch": false,
+    "contatoAprovacao": "Nome / e-mail do responsável do cliente que autoriza alterações"
+  },
+
+  "credenciais": {
+    "protheus": "cliente-x-homolog-protheus",
+    "banco": "cliente-x-homolog-banco"
+  }
+}
