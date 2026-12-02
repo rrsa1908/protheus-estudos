@@ -29,6 +29,7 @@ Responda sempre em português e chame o usuário de Robson.
 
 ## Estudos
 - Ativo Fixo: `C:\TOTVS\estudos\ativo-fixo-protheus-local.md`. Os bens usam contas de 10 dígitos (1208…) que não existem no plano local; isso precisa ser resolvido antes de contabilizar.
+- Implantação do Backoffice para empresa de serviços: `C:\TOTVS\estudos\implantacao-backoffice-servicos.md`. Metodologia, mapa de integrações, módulos com prática de mercado e controles, fechamento mensal, SoD, matriz de controles, migração. Rotinas e parâmetros conferidos nos menus e no SX6990.
 - EIC (importação, SIGAEIC): `C:\TOTVS\estudos\eic-importacao.md`. Fluxo, rotinas do menu, tabelas, parâmetros e DUIMP. O dicionário está completo, mas o módulo nunca foi usado aqui (só 6 tabelas físicas). `MV_EASY` e `MV_EASYFIN` = S.
 - BlackTDN (blog do Naldo DJ): lições em `C:\TOTVS\estudos\blacktdn-protheus.md` e índice em `estudos\blacktdn-indice.md`. Destaque: depois de aplicar patch, reconectar o VS Code (ou reiniciar o AppServer), senão a compilação "dá OK" e não entra.
 - ProtheusAdvpl (blog do Adilio Costa): resumo em `C:\TOTVS\estudos\protheusadvpl-site.md`. Pontos de entrada e ExecAuto por rotina; `SEMPERM` no CTBA101 = acesso 191; "Thread Priority" no AppServer = porta ocupada.
