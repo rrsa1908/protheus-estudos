@@ -29,6 +29,7 @@ Responda sempre em português e chame o usuário de Robson.
 
 ## Estudos
 - Ativo Fixo: `C:\TOTVS\estudos\ativo-fixo-protheus-local.md`. Os bens usam contas de 10 dígitos (1208…) que não existem no plano local; isso precisa ser resolvido antes de contabilizar.
+- BlackTDN (blog do Naldo DJ): lições em `C:\TOTVS\estudos\blacktdn-protheus.md` e índice em `estudos\blacktdn-indice.md`. Destaque: depois de aplicar patch, reconectar o VS Code (ou reiniciar o AppServer), senão a compilação "dá OK" e não entra.
 - Protheus no GitHub (o que estudar, por prioridade): `C:\TOTVS\estudos\github-protheus.md`. Destaques: skills oficiais `totvs/engpro-advpl-tlpp-skills`, relatórios descontinuados na 2510 em `jeanvga/relatorios-protheus-legado`, automação de patch/UPDDISTR em `tgmti/ProtheusAutoUPD`.
 
 ## Repositório git
