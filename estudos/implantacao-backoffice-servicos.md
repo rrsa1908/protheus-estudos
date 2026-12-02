@@ -304,7 +304,7 @@ O Protheus local serve de **laboratório** para validar o desenho antes de propo
 | `MV_ALTPED = S` (pedido faturado pode ser alterado) | Testar o efeito de mudar para N |
 | `MV_SPEDURL` vazio | Sem TSS não há NFS-e; configurar o TSS para testar o O2C completo |
 | Contas dos bens (1208…) fora do plano local | Resolver antes de testar depreciação e contabilização |
-| GCT com 2 contratos e FIN com 593 títulos a receber | Usar como massa para testar medição → faturamento → recebimento |
+| Massa de testes de contratos e títulos | Criar contratos fictícios próprios para testar medição → faturamento → recebimento (dados de contratos reais não entram nos estudos) |
 | Janela contábil `MV_DATADE`/`MV_DATAATE` em 2001–2002 | Ajustar para o período de teste |
 
 **Próximos passos sugeridos:**
