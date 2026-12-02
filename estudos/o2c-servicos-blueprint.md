@@ -201,6 +201,8 @@ Cada cenário deve conferir **as quatro pontas**: contrato, nota, título e cont
 | NFS-e não sai | TSS sem URL (`MV_SPEDURL`), certificado vencido ou código de serviço errado | **Q05**, **Q13** |
 | Valor líquido do título diferente do esperado | Combinação de flags de retenção entre cliente, serviço e TES | **Q12** + teste T03/T04 |
 | Lançamento em mês fechado | Datas de fechamento não avançadas | **Q13** |
+| Cliente não aparece no TAF / Reinf | TSI só integra participante com movimento que gerou duplicata (`A1_ULTCOM`); TES sem financeiro impede | **Q14** + `taf-como-funciona.md` |
+| INSS retido pelo cliente não chega ao R-2020 | Flags de INSS (`A1_RECINSS`, `B1_INSS`) ou NFS-e não autorizada antes do fechamento do Reinf | `taf-como-funciona.md` Seção 6 |
 
 ---
 
