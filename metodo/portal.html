@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método Protheus · portal</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --tx:#1d2330; --mut:#5d6677; --line:#e2e5ea; --acc:#1f6feb; --acc2:#e8f0fe; --ok:#1a7f37; --code:#f1f3f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0f1218; --card:#171b23; --tx:#e6e9ef; --mut:#9aa3b2; --line:#2a303b; --acc:#5b9bff; --acc2:#1c2a44; --ok:#56d364; --code:#10141b; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--tx); }
+  header { padding:14px 22px; border-bottom:1px solid var(--line); background:var(--card); display:flex; gap:16px; align-items:center; flex-wrap:wrap; position:sticky; top:0; z-index:5; }
+  header h1 { font-size:17px; margin:0; }
+  header .ver { color:var(--mut); font-size:12px; }
+  #busca { flex:1; min-width:220px; padding:8px 12px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--tx); }
+  .wrap { display:grid; grid-template-columns:270px 1fr; gap:0; min-height:calc(100vh - 60px); }
+  nav { border-right:1px solid var(--line); background:var(--card); padding:12px; overflow:auto; }
+  nav button { display:flex; gap:10px; width:100%; text-align:left; border:0; background:none; color:var(--tx); padding:9px 10px; border-radius:8px; cursor:pointer; font:inherit; }
+  nav button:hover { background:var(--acc2); }
+  nav button.on { background:var(--acc2); color:var(--acc); font-weight:600; }
+  nav .ic { width:22px; text-align:center; }
+  main { padding:22px 28px 60px; max-width:1100px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:14px; }
+  h2 { margin:0 0 4px; font-size:21px; } h3 { margin:0 0 8px; font-size:15px; color:var(--mut); text-transform:uppercase; letter-spacing:.04em; }
+  .resumo { color:var(--mut); margin:0 0 12px; }
+  .steps { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 16px; }
+  .steps button { border:1px solid var(--line); background:var(--card); color:var(--tx); padding:7px 12px; border-radius:999px; cursor:pointer; font:inherit; font-size:13.5px; }
+  .steps button .n { color:var(--mut); margin-right:6px; }
+  .steps button.on { border-color:var(--acc); background:var(--acc); color:#fff; } .steps button.on .n { color:#dbe7ff; }
+  ul { margin:4px 0; padding-left:20px; } li { margin:3px 0; }
+  a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
+  .sec { color:var(--mut); font-size:13px; }
+  .cmd { position:relative; background:var(--code); border:1px solid var(--line); border-radius:8px; padding:10px 82px 10px 12px; margin:6px 0 10px; font:12.5px/1.45 ui-monospace,Consolas,monospace; white-space:pre-wrap; word-break:break-all; }
+  .cmd .desc { display:block; font:600 12.5px system-ui,sans-serif; color:var(--mut); margin-bottom:4px; }
+  .copy { position:absolute; top:8px; right:8px; border:1px solid var(--line); background:var(--card); color:var(--tx); border-radius:6px; padding:3px 9px; cursor:pointer; font-size:12px; }
+  .copy.ok { color:var(--ok); border-color:var(--ok); }
+  .chip { display:inline-block; padding:2px 9px; border-radius:999px; background:var(--acc2); color:var(--acc); font-size:12.5px; margin:2px 4px 2px 0; }
+  .vars { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .vars label { font-size:12px; color:var(--mut); display:flex; flex-direction:column; gap:3px; }
+  .vars input { padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--tx); font:13px ui-monospace,Consolas,monospace; }
+  .regras li { color:var(--mut); }
+  .hit { background:#ffe58a55; border-radius:3px; }
+  .res { margin:0 0 14px; } .res button { all:unset; cursor:pointer; color:var(--acc); }
+  @media (max-width:800px) { .wrap { grid-template-columns:1fr; } nav { border-right:0; border-bottom:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header>
+  <div><h1 id="titulo"></h1><div class="ver" id="versao"></div></div>
+  <input id="busca" type="search" placeholder="Buscar em temas, etapas, ferramentas e entregáveis…">
+</header>
+<div class="wrap">
+  <nav id="nav"></nav>
+  <main>
+    <div class="card">
+      <h3>Variáveis do projeto</h3>
+      <div class="vars" id="vars"></div>
+      <div class="sec" style="margin-top:8px">Preencha uma vez: comandos e prompts são ajustados e ficam salvos neste navegador. Nunca coloque senha aqui.</div>
+    </div>
+    <div id="resultados"></div>
+    <div id="conteudo"></div>
+    <div class="card"><h3>Regras gerais</h3><ul class="regras" id="regras"></ul></div>
+  </main>
+</div>
+<script id="catalogo" type="application/json">{
+  "titulo": "Método de implantação e revitalização Protheus",
+  "versao": "1.0 · 02/12/2026",
+  "regras": [
+    "Somente o ambiente local para estudo; nunca o projeto dashboard_totvs (Live).",
+    "Dados reais e resultados de consultas de clientes não vão para estudos nem para o git.",
+    "Ferramentas são somente leitura; alterar dados, compilar, aplicar patch ou reiniciar só com confirmação.",
+    "Senhas nunca em prompt, chat, perfil ou git (cloud: conectar_cloud.ps1 -Acao Credencial, digitada pelo próprio usuário).",
+    "Rotinas e campos citados sempre conferidos nos menus (.xnu) e no dicionário (SX3 com o sufixo da empresa)."
+  ],
+  "temas": [
+    {
+      "id": "implantacao",
+      "nome": "Implantação do Backoffice (serviços)",
+      "icone": "🧭",
+      "resumo": "Metodologia geral do projeto: fases, governança, módulos, integrações, controles e fechamento.",
+      "estudos": ["estudos/implantacao-backoffice-servicos.md"],
+      "skills": ["implantacao-o2c-servicos", "implantacao-dados"],
+      "etapas": [
+        { "nome": "Iniciação", "objetivo": "Abrir o projeto: patrocinador, comitê, key users, cronograma macro.",
+          "ler": ["estudos/implantacao-backoffice-servicos.md#2-metodologia-de-implantação"],
+          "entregaveis": ["Termo de abertura", "Comitês e key users nomeados", "Cronograma macro (6–8 meses de referência)"] },
+        { "nome": "Diagnóstico (As-Is)", "objetivo": "Mapear processos atuais, volumes, legado e obrigações. Em revitalização, diagnosticar a base Protheus.",
+          "ler": ["estudos/implantacao-backoffice-servicos.md#3-mapa-de-integrações", "estudos/plano-importacao-dados.md#2-implantação--revitalização"],
+          "executar": [
+            { "desc": "Diagnóstico O2C (revitalização)", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\diagnostico\\o2c_servicos.sql -v SUF=<sufixo> FIL=<filial> DATA=<AAAAMMDD>" },
+            { "desc": "Qualidade dos cadastros", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\migracao\\validar_carga.sql -v SUF=<sufixo> FIL=<filial>" },
+            { "desc": "Prontidão das obrigações", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\migracao\\simular_obrigacoes.sql -v SUF=<sufixo>" },
+            { "desc": "Auditoria do Configurador de Tributos", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\diagnostico\\auditar_configurador.sql -v SUF=<sufixo>" }
+          ],
+          "entregaveis": ["Processos As-Is validados", "Relatório de achados por tipo, prioridade e dono (sem dados no git)"],
+          "prompt": "Estamos no Diagnóstico do cliente <cliente> (perfil <perfil>). Rode os quatro diagnósticos só leitura com SUF=<sufixo> FIL=<filial> e monte o relatório de achados por tipo, prioridade e dono, sem salvar dados no git." },
+        { "nome": "Desenho (To-Be / Blueprint)", "objetivo": "Processos futuros no padrão, fit-gap, parametrização-alvo, plano de contas, SoD, matriz de controles.",
+          "ler": ["estudos/implantacao-backoffice-servicos.md#4-módulos-processo-prática-de-mercado-e-controles", "estudos/implantacao-backoffice-servicos.md#6-matriz-de-controles-e-segregação-de-funções"],
+          "entregaveis": ["Blueprint assinado", "Fit-gap com decisão por gap (processo, parâmetro, PE, fonte)", "Matriz SoD e matriz de controles"] },
+        { "nome": "Construção", "objetivo": "Parametrizar, cadastrar, configurar LPs, TES, Configurador de Tributos, integrações; customizações aprovadas.",
+          "ler": ["estudos/implantacao-backoffice-servicos.md#8-customizações-critérios", "estudos/configurador-tributos-formulas.md"],
+          "skills": ["protheus-dev-local"],
+          "entregaveis": ["Ambiente de homologação completo", "Inventário de customizações"] },
+        { "nome": "Testes", "objetivo": "Unitário, integrado ponta a ponta, UAT e fechamento-teste.",
+          "ler": ["estudos/o2c-servicos-blueprint.md#7-roteiro-de-testes-integrados", "estudos/obrigacoes-fiscais-implantacao.md#5-roteiro-de-testes-de-obrigações-homologação"],
+          "entregaveis": ["Roteiros executados com evidência", "Fechamento-teste batendo"] },
+        { "nome": "Treinamento", "objetivo": "Key users multiplicadores, manuais por processo, usuários finais por perfil.",
+          "entregaveis": ["Manuais por processo", "Lista de presença / aptos por perfil"] },
+        { "nome": "Virada (cutover)", "objetivo": "Carga de saldos e abertos, congelamento do legado, conciliação, go/no-go.",
+          "ler": ["estudos/plano-importacao-dados.md#7-ensaios-de-carga-e-virada", "estudos/obrigacoes-fiscais-implantacao.md#7-checklist-de-prontidão-para-a-virada"],
+          "entregaveis": ["Saldos conciliados legado × Protheus", "Go/no-go do comitê"] },
+        { "nome": "Operação assistida", "objetivo": "Suporte intensivo e primeiro fechamento mensal acompanhado.",
+          "ler": ["estudos/implantacao-backoffice-servicos.md#5-fechamento-mensal-integrado-ordem-e-responsáveis"],
+          "entregaveis": ["Primeiro fechamento no prazo", "Entrega sombra das obrigações (meses 1 e 2)"] },
+        { "nome": "Encerramento", "objetivo": "Lições aprendidas, passagem à sustentação, backlog.",
+          "entregaveis": ["Aceite formal", "Lições aprendidas"] }
+      ]
+    },
+    {
+      "id": "o2c",
+      "nome": "O2C de serviços (contrato → caixa)",
+      "icone": "💰",
+      "resumo": "Contrato, medição, pedido, NFS-e, título, cobrança, recebimento e contabilização.",
+      "estudos": ["estudos/o2c-servicos-blueprint.md"],
+      "skills": ["implantacao-o2c-servicos"],
+      "etapas": [
+        { "nome": "Levantamento", "objetivo": "Aplicar o questionário L01–L15 e definir o modelo de faturamento.",
+          "ler": ["estudos/o2c-servicos-blueprint.md#3-questionário-de-levantamento-pergunta--impacto-na-configuração", "estudos/o2c-servicos-blueprint.md#2-modelos-de-faturamento-de-serviços-qual-usar"],
+          "entregaveis": ["Questionário respondido", "Modelo de faturamento por tipo de contrato"],
+          "prompt": "Vamos fazer o levantamento do O2C do cliente <cliente>. Conduza o questionário L01–L15 e, para cada resposta, aponte a configuração no Protheus." },
+        { "nome": "Parametrização", "objetivo": "Cliente, serviço, TES, contratos, NFS-e/TSS, financeiro, LPs.",
+          "ler": ["estudos/o2c-servicos-blueprint.md#4-checklist-de-parametrização"],
+          "entregaveis": ["Checklist 4.1–4.5 concluído"] },
+        { "nome": "Testes", "objetivo": "T01–T12 conferindo contrato, nota, título e contabilidade.",
+          "ler": ["estudos/o2c-servicos-blueprint.md#7-roteiro-de-testes-integrados"],
+          "entregaveis": ["Evidências T01–T12"] },
+        { "nome": "Controles e KPIs", "objetivo": "Controles O01–O15 e indicadores (DSO, inadimplência, receita não faturada).",
+          "ler": ["estudos/o2c-servicos-blueprint.md#5-controles-do-o2c", "estudos/o2c-servicos-blueprint.md#6-indicadores-kpis-do-o2c"],
+          "executar": [ { "desc": "Diagnóstico Q01–Q14", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\diagnostico\\o2c_servicos.sql -v SUF=<sufixo> FIL=<filial> DATA=<AAAAMMDD>" } ],
+          "entregaveis": ["Rotina mensal de controles com dono"] },
+        { "nome": "Diagnóstico (revitalização)", "objetivo": "Rodar Q01–Q14 numa base existente e apresentar os achados.",
+          "ler": ["estudos/o2c-servicos-blueprint.md#9-como-apresentar-o-diagnóstico-ao-cliente", "estudos/o2c-servicos-blueprint.md#8-armadilhas-conhecidas-do-o2c"],
+          "executar": [ { "desc": "Diagnóstico Q01–Q14", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\diagnostico\\o2c_servicos.sql -v SUF=<sufixo> FIL=<filial> DATA=<AAAAMMDD>" } ],
+          "entregaveis": ["Tabela achado → consulta → leitura → ação"] }
+      ]
+    },
+    {
+      "id": "dados",
+      "nome": "Importação de dados (carga e saneamento)",
+      "icone": "📦",
+      "resumo": "Ondas por dependência, layouts do dicionário, higienização, ensaios E1–E3, conciliação.",
+      "estudos": ["estudos/plano-importacao-dados.md", "estudos/mile-importador.md"],
+      "skills": ["implantacao-dados"],
+      "etapas": [
+        { "nome": "Inventário e ondas", "objetivo": "Listar objetos e ordenar em ondas (estrutura, configuração, mestres, saldos, histórico).",
+          "ler": ["estudos/plano-importacao-dados.md#3-ondas-de-carga-ordem-por-dependência"],
+          "entregaveis": ["Lista de objetos por onda com dono"] },
+        { "nome": "Layouts", "objetivo": "Gerar fichas e modelos a partir do dicionário da base (obrigatórios + integrações).",
+          "ler": ["estudos/plano-importacao-dados.md#4-campos-obrigatórios--importantes-para-as-integrações", "estudos/plano-importacao-dados.md#5-padrão-dos-arquivos-de-carga"],
+          "executar": [ { "desc": "Gerar layouts", "cmd": "C:\\TOTVS\\tools\\migracao\\gerar_layout.ps1 -Tabelas SA1,SA2,SB1,SB5,SED,SE1,SE2,SN1,SN3,CN9 -Saida <pasta> -Sufixo <sufixo> -Servidor <servidor> -Banco <banco>" } ],
+          "entregaveis": ["Fichas (_dicionario.csv) e modelos essenciais por tabela"] },
+        { "nome": "Higienização", "objetivo": "CNPJ/CPF, IBGE, textos sem ';', domínios, referências existentes.",
+          "ler": ["estudos/plano-importacao-dados.md#6-fluxo-de-cada-objeto"],
+          "entregaveis": ["Arquivos no padrão: ';', ANSI sem BOM, CR+LF, ≤1022 caracteres"] },
+        { "nome": "Ensaios de carga (E1–E3)", "objetivo": "Carregar pelo MILE (MVC de preferência), medir tempos, corrigir erros de regra.",
+          "ler": ["estudos/plano-importacao-dados.md#7-ensaios-de-carga-e-virada", "estudos/mile-importador.md"],
+          "entregaveis": ["Layouts MILE exportados (XML)", "Tempos por objeto"] },
+        { "nome": "Validação e conciliação", "objetivo": "V01–V15 + S01–S10 + contagens e somas contra a origem.",
+          "ler": ["estudos/plano-importacao-dados.md#8-conciliação-prova-de-que-a-carga-está-certa"],
+          "executar": [
+            { "desc": "Validação pós-carga", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\migracao\\validar_carga.sql -v SUF=<sufixo> FIL=<filial>" },
+            { "desc": "Prontidão das obrigações", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\migracao\\simular_obrigacoes.sql -v SUF=<sufixo>" }
+          ],
+          "entregaveis": ["Termo de aceite por objeto assinado pelo dono"] },
+        { "nome": "Revitalização", "objetivo": "Diagnóstico, plano de saneamento, cargas de alteração, bloqueio de duplicados.",
+          "ler": ["estudos/plano-importacao-dados.md#9-revitalização-roteiro"],
+          "entregaveis": ["Antes e depois do diagnóstico"] }
+      ]
+    },
+    {
+      "id": "obrigacoes",
+      "nome": "Obrigações fiscais",
+      "icone": "🧾",
+      "resumo": "NFS-e, ISS, EFD-Contribuições, Reinf, DCTFWeb, ECD, ECF e reforma: simulação em 3 níveis.",
+      "estudos": ["estudos/obrigacoes-fiscais-implantacao.md", "estudos/taf-como-funciona.md"],
+      "skills": ["implantacao-dados"],
+      "etapas": [
+        { "nome": "Mapeamento", "objetivo": "Quais obrigações o cliente entrega, onde se geram e de onde vêm os dados.",
+          "ler": ["estudos/obrigacoes-fiscais-implantacao.md#2-mapa-das-obrigações-de-uma-empresa-de-serviços"],
+          "entregaveis": ["Mapa de obrigações com responsável (conferir prazos no calendário oficial)"] },
+        { "nome": "Prontidão (nível 1)", "objetivo": "Campos exigidos preenchidos antes da primeira entrega.",
+          "executar": [ { "desc": "Simulação S01–S10", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\migracao\\simular_obrigacoes.sql -v SUF=<sufixo>" } ],
+          "ler": ["estudos/obrigacoes-fiscais-implantacao.md#4-simulação-em-três-níveis"],
+          "entregaveis": ["Pendências por obrigação com dono"] },
+        { "nome": "Geração e validação (nível 2)", "objetivo": "Gerar arquivo real com um mês de homologação e passar no PVA/validador.",
+          "entregaveis": ["Arquivos validados (EFD-Contribuições, ECD, SPED)"] },
+        { "nome": "Transmissão em teste (nível 3)", "objetivo": "Ambiente de testes do governo (Reinf/eSocial produção restrita).",
+          "ler": ["estudos/taf-como-funciona.md#5-períodos-do-reinf"],
+          "entregaveis": ["Recibos/totalizadores de teste"] },
+        { "nome": "Entrega sombra e rotina", "objetivo": "Meses 1 e 2 gerados antes do prazo; rotina mensal com controles G01–G08.",
+          "ler": ["estudos/obrigacoes-fiscais-implantacao.md#6-controles-e-governança"],
+          "entregaveis": ["Calendário com responsáveis", "Conciliação tripla mensal"] }
+      ]
+    },
+    {
+      "id": "tributos",
+      "nome": "Configurador de Tributos e reforma",
+      "icone": "⚖️",
+      "resumo": "Regras por perfis, fórmulas de base e alíquota, CBS/IBS, RAD, vigências 2026–2033.",
+      "estudos": ["estudos/configurador-tributos-reforma.md", "estudos/configurador-tributos-formulas.md"],
+      "skills": [],
+      "etapas": [
+        { "nome": "Tributos e perfis", "objetivo": "Cadastrar tributos (F2E) e perfis de produto, operação, participante e UF.",
+          "ler": ["estudos/configurador-tributos-reforma.md#2-como-ele-é-montado-a-árvore-de-uma-regra"],
+          "entregaveis": ["Perfis genéricos + exceções nomeados"] },
+        { "nome": "Fórmulas de base e alíquota", "objetivo": "Montar bases (F27) e alíquotas (F28) com os códigos recomendados e os prefixos O:, I:, B:, A:, VAL:.",
+          "ler": ["estudos/configurador-tributos-formulas.md#2-a-gramática-das-fórmulas", "estudos/configurador-tributos-formulas.md#6-receitas-de-fórmula-empresa-de-serviços"],
+          "entregaveis": ["Memória de cálculo por cenário (fiscal)"],
+          "prompt": "Quero montar a regra de <tributo> para <cenário>. Use o estudo de fórmulas do Configurador: proponha base, alíquota, recursos da regra (mínimo, máximo, arredondamento) e a ordem de dependência, e indique o que validar com o fiscal." },
+        { "nome": "Regra de cálculo e escrituração", "objetivo": "Amarrar base, alíquota, perfis, vigência, escrituração e regra financeira (RAD).",
+          "ler": ["estudos/configurador-tributos-formulas.md#5-regra-de-cálculo--documento-fiscal-f2b-recursos-avançados", "estudos/configurador-tributos-reforma.md#4-configuração-do-cbsibs-o-caminho-oficial"],
+          "entregaveis": ["Regras em status 'Em teste'"] },
+        { "nome": "Testes e aprovação", "objetivo": "Simular no pedido, conferir no FISSV022, aprovar.",
+          "ler": ["estudos/configurador-tributos-formulas.md#8-como-validar-uma-fórmula-memória-de-cálculo", "estudos/configurador-tributos-reforma.md#63-matriz-mínima-de-cenários-de-teste-empresa-de-serviços"],
+          "entregaveis": ["Regras 'Aprovadas' com evidência"] },
+        { "nome": "Auditoria", "objetivo": "C01–C08: códigos a descontinuar, sem escrituração, em teste, vigência sobreposta.",
+          "executar": [ { "desc": "Auditoria do Configurador", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\diagnostico\\auditar_configurador.sql -v SUF=<sufixo>" } ],
+          "ler": ["estudos/configurador-tributos-formulas.md#9-auditoria-da-configuração-auditar_configuradorsql"],
+          "entregaveis": ["Relatório de auditoria (sem dados no git)"] },
+        { "nome": "Virada 2027", "objetivo": "Nova vigência de CBS/IBS, fim de PIS/COFINS, CJ2_STOTNF = 6.",
+          "ler": ["estudos/configurador-tributos-reforma.md#3-a-reforma-tributária-em-uma-página"],
+          "entregaveis": ["Regras com vigência 01/01/2027 testadas"] }
+      ]
+    },
+    {
+      "id": "taf",
+      "nome": "TAF (TOTVS Automação Fiscal)",
+      "icone": "📡",
+      "resumo": "Espelho fiscal do ERP: integração TSI/Smart Schedule, eventos, transmissão, períodos do Reinf.",
+      "estudos": ["estudos/taf-como-funciona.md"],
+      "skills": [],
+      "etapas": [
+        { "nome": "Configuração", "objetivo": "Wizard do TAF, TSS (MV_SPEDURL), ambiente de transmissão 2 em teste.",
+          "ler": ["estudos/taf-como-funciona.md#8-situação-no-ambiente-local"], "entregaveis": ["TAF e TSS configurados"] },
+        { "nome": "Integração ERP → TAF", "objetivo": "TSI (S_T_A_M_P_) ou Smart Schedule (sem volta); tratar a V5R e os documentos divergentes.",
+          "ler": ["estudos/taf-como-funciona.md#2-como-os-dados-entram-integração-erp--taf"], "entregaveis": ["Integração sem erros na V5R"] },
+        { "nome": "Eventos e transmissão", "objetivo": "Ciclo de vida: status, versão, recibo atual e anterior, retificação.",
+          "ler": ["estudos/taf-como-funciona.md#4-ciclo-de-vida-de-um-evento-exemplo-reinf-r-2010"], "entregaveis": ["Eventos com status 4"] },
+        { "nome": "Períodos e fechamento", "objetivo": "R-2099/R-4099 só após conferência; R-2098 para reabrir.",
+          "ler": ["estudos/taf-como-funciona.md#5-períodos-do-reinf", "estudos/taf-como-funciona.md#6-efd-reinf-para-empresa-de-serviços"], "entregaveis": ["Totalizadores = apuração do Financeiro"] }
+      ]
+    },
+    {
+      "id": "eic",
+      "nome": "EIC (importação)",
+      "icone": "🚢",
+      "resumo": "SI, PO, LI, embarque, invoice, DI/DUIMP, despesas, câmbio, NF e custo.",
+      "estudos": ["estudos/eic-importacao.md"],
+      "skills": [],
+      "etapas": [
+        { "nome": "Cadastros", "objetivo": "Importadores, despachantes, portos, incoterms, moedas, NCM, despesas.", "ler": ["estudos/eic-importacao.md#3-cadastros-básicos-antes-da-primeira-importação"] },
+        { "nome": "Fluxo da importação", "objetivo": "Da SI à NF de entrada, com rotinas e tabelas.", "ler": ["estudos/eic-importacao.md#2-o-fluxo-com-rotinas-e-tabelas"] },
+        { "nome": "DUIMP / Portal Único", "objetivo": "Catálogo de produtos, operador estrangeiro, LPCO, integração.", "ler": ["estudos/eic-importacao.md#4-duimp-e-portal-único-mudança-importante"] },
+        { "nome": "Simulação", "objetivo": "Roteiro de importação ponta a ponta no ambiente local (com autorização).", "ler": ["estudos/eic-importacao.md#8-roteiro-para-simular-uma-importação-no-ambiente-local"] }
+      ]
+    },
+    {
+      "id": "atf",
+      "nome": "Ativo Fixo",
+      "icone": "🏗️",
+      "resumo": "Cadastro (SN1/SN3), depreciação, baixas, conciliação; pendência das contas 1208… no local.",
+      "estudos": ["estudos/ativo-fixo-protheus-local.md"],
+      "skills": [],
+      "etapas": [
+        { "nome": "Pendência das contas", "objetivo": "Resolver as contas de 10 dígitos dos bens fora do plano local antes de contabilizar.", "ler": ["estudos/ativo-fixo-protheus-local.md"],
+          "executar": [ { "desc": "Contas inexistentes (V08)", "cmd": "sqlcmd -S localhost -E -d TOTVS -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\migracao\\validar_carga.sql -v SUF=990 FIL=01" } ] },
+        { "nome": "Depreciação e fechamento", "objetivo": "Cálculo mensal (ATFA050), aprovação de baixa (ATFA126), conciliação SN3 × contábil.", "ler": ["estudos/implantacao-backoffice-servicos.md#48-ativo-fixo-sigaatf"] }
+      ]
+    },
+    {
+      "id": "dev",
+      "nome": "Desenvolvimento ADVPL / TLPP",
+      "icone": "🛠️",
+      "resumo": "Do requisito ao commit: dicionário, skills TOTVS, CP1252, revisão, compilação com confirmação, teste.",
+      "estudos": [".claude/skills/protheus-dev-local/SKILL.md", "estudos/github-protheus.md", "estudos/blacktdn-protheus.md", "estudos/protheusadvpl-site.md"],
+      "skills": ["protheus-dev-local", "data-dictionary-lookup", "query-builder", "mvc-generator", "entry-point-designer", "fwmsexcelxlsx-generator", "tlpp-rest-endpoint-generator", "code-review", "utf8-to-cp1252-conversion"],
+      "etapas": [
+        { "nome": "Requisito e dicionário", "objetivo": "Entender o pedido e consultar o dicionário (sufixo 990 no local)." },
+        { "nome": "Código", "objetivo": "Escolher a skill TOTVS certa; fonte em fontes/<MODULO>; nome ≤ 8 caracteres." },
+        { "nome": "Revisão e encoding", "objetivo": "utf8-to-cp1252-conversion + code-review." },
+        { "nome": "Compilar e testar", "objetivo": "Só com confirmação; reconectar o TDS após patch; testar no 8099 e no error.log.",
+          "ler": ["estudos/blacktdn-protheus.md#1-compilou-mas-o-rpo-não-mudou-ago2026"] },
+        { "nome": "Registrar", "objetivo": "Estudo em estudos/ e commit no GitHub." }
+      ]
+    },
+    {
+      "id": "cloud",
+      "nome": "Ambientes cloud de clientes",
+      "icone": "☁️",
+      "resumo": "Ficha de dados, perfil sem senha, credencial DPAPI, teste de acesso, prompt-padrão.",
+      "estudos": ["estudos/conexao-ambientes-cloud.md"],
+      "skills": ["ambiente-cloud"],
+      "etapas": [
+        { "nome": "Ficha de dados", "objetivo": "Pedir ao cliente/provedor os 16 dados do ambiente (sem senha).", "ler": ["estudos/conexao-ambientes-cloud.md#2-ficha-de-dados-o-que-pedir-para-cada-ambiente"] },
+        { "nome": "Perfil e credencial", "objetivo": "Criar C:\\TOTVS\\cloud\\perfis\\<perfil>.json e gravar a senha (o próprio usuário).",
+          "executar": [ { "desc": "Gravar credencial (você digita)", "cmd": "C:\\TOTVS\\tools\\cloud\\conectar_cloud.ps1 -Perfil <perfil> -Acao Credencial" } ] },
+        { "nome": "Teste de acesso", "objetivo": "DNS, portas, SmartClient HTML, REST e banco só leitura.",
+          "executar": [ { "desc": "Testar", "cmd": "C:\\TOTVS\\tools\\cloud\\conectar_cloud.ps1 -Perfil <perfil> -Acao Testar" }, { "desc": "Listar perfis", "cmd": "C:\\TOTVS\\tools\\cloud\\conectar_cloud.ps1 -Acao Listar" } ] },
+        { "nome": "Trabalho na sessão", "objetivo": "Colar o prompt-padrão com cliente, perfil, tipo e objetivo.",
+          "ler": ["estudos/conexao-ambientes-cloud.md#4-prompt-padrão-para-iniciar-o-trabalho-num-ambiente-cloud"],
+          "prompt": "Vou trabalhar no ambiente cloud do cliente <cliente>, perfil <perfil> (tipo: <homologação | produção>). Objetivo: <objetivo>. Siga o prompt-padrão do guia de ambientes cloud: teste o acesso primeiro, respeite as permissões do perfil, banco só leitura com o sufixo do perfil, nunca peça senha, dados fora do git." },
+        { "nome": "Produção", "objetivo": "Checklist: aprovação, janela, backup, teste prévio em homologação.", "ler": ["estudos/conexao-ambientes-cloud.md#6-checklist-antes-de-trabalhar-em-produção"] }
+      ]
+    },
+    {
+      "id": "referencias",
+      "nome": "Ambiente local e fontes de estudo",
+      "icone": "📚",
+      "resumo": "Virada 2510, MILE, GitHub, blogs e regras de uso das fontes externas.",
+      "estudos": ["estudos/procedimentos-20261128.md", "estudos/github-protheus.md", "estudos/blacktdn-protheus.md", "estudos/blacktdn-indice.md", "estudos/protheusadvpl-site.md", "estudos/mile-importador.md"],
+      "skills": [],
+      "etapas": [
+        { "nome": "Ambiente local", "objetivo": "Portas, logs, virada 2510, senha do admin, layouts locais.", "ler": ["CLAUDE.md", "estudos/procedimentos-20261128.md"] },
+        { "nome": "Fontes externas", "objetivo": "Conferir robots.txt antes de estudar um site; resumir com nossas palavras; nunca copiar.", "ler": ["estudos/github-protheus.md", "estudos/blacktdn-protheus.md", "estudos/protheusadvpl-site.md"] }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+const C = JSON.parse(document.getElementById('catalogo').textContent);
+const VARS = ['cliente','perfil','servidor','banco','sufixo','filial','AAAAMMDD','pasta','tributo','cenário','objetivo'];
+// localStorage pode estar bloqueado (ex.: arquivo aberto como cópia estática): o portal funciona sem salvar.
+const armazem = (() => { try { const k = '__t'; localStorage.setItem(k, k); localStorage.removeItem(k); return localStorage; } catch (e) { return null; } })();
+let st = {}; try { st = JSON.parse((armazem && armazem.getItem('metodoVars')) || '{}'); } catch (e) { st = {}; }
+function salvaVars() { if (armazem) try { armazem.setItem('metodoVars', JSON.stringify(st)); } catch (e) {} }
+let temaAtual = C.temas[0].id, etapaAtual = 0;
+const raiz = '../';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function aplica(t) { return t.replace(/<([^<>]+)>/g, (m, k) => st[k] ? st[k] : m); }
+function link(ref) {
+  const [arq, ancora] = ref.split('#');
+  const sec = ancora ? ' <span class="sec">› ' + esc(decodeURIComponent(ancora).replace(/^\d+-/, '').replace(/-/g, ' ')) + '</span>' : '';
+  return '<a href="' + raiz + esc(arq) + '" target="_blank">' + esc(arq) + '</a>' + sec;
+}
+function bloco(desc, txt) {
+  const t = aplica(txt);
+  return '<div class="cmd"><span class="desc">' + esc(desc) + '</span>' + esc(t) +
+         '<button class="copy" data-t="' + esc(t) + '">copiar</button></div>';
+}
+function renderVars() {
+  $('#vars').innerHTML = VARS.map(v => '<label>&lt;' + v + '&gt;<input data-v="' + v + '" value="' + esc(st[v] || '') + '"></label>').join('');
+  document.querySelectorAll('#vars input').forEach(i => i.oninput = () => { st[i.dataset.v] = i.value.trim(); salvaVars(); renderConteudo(); });
+}
+function renderNav() {
+  $('#nav').innerHTML = C.temas.map(t => '<button data-t="' + t.id + '" class="' + (t.id === temaAtual ? 'on' : '') + '"><span class="ic">' + t.icone + '</span><span>' + esc(t.nome) + '</span></button>').join('');
+  document.querySelectorAll('#nav button').forEach(b => b.onclick = () => { temaAtual = b.dataset.t; etapaAtual = 0; $('#busca').value = ''; $('#resultados').innerHTML = ''; renderNav(); renderConteudo(); });
+}
+function renderConteudo() {
+  const t = C.temas.find(x => x.id === temaAtual), e = t.etapas[etapaAtual];
+  let h = '<div class="card"><h2>' + t.icone + ' ' + esc(t.nome) + '</h2><p class="resumo">' + esc(t.resumo) + '</p>';
+  if (t.estudos && t.estudos.length) h += '<div><b>Estudos:</b><ul>' + t.estudos.map(s => '<li>' + link(s) + '</li>').join('') + '</ul></div>';
+  if (t.skills && t.skills.length) h += '<div><b>Skills:</b> ' + t.skills.map(s => '<span class="chip">' + esc(s) + '</span>').join('') + '</div>';
+  h += '</div><div class="steps">' + t.etapas.map((x, i) => '<button data-i="' + i + '" class="' + (i === etapaAtual ? 'on' : '') + '"><span class="n">' + (i + 1) + '</span>' + esc(x.nome) + '</button>').join('') + '</div>';
+  h += '<div class="card"><h2>' + (etapaAtual + 1) + '. ' + esc(e.nome) + '</h2><p class="resumo">' + esc(e.objetivo || '') + '</p>';
+  if (e.ler) h += '<h3>Ler</h3><ul>' + e.ler.map(s => '<li>' + link(s) + '</li>').join('') + '</ul>';
+  if (e.executar) h += '<h3>Executar</h3>' + e.executar.map(x => bloco(x.desc, x.cmd)).join('');
+  if (e.skills) h += '<h3>Skills</h3>' + e.skills.map(s => '<span class="chip">' + esc(s) + '</span>').join('');
+  if (e.entregaveis) h += '<h3>Entregáveis</h3><ul>' + e.entregaveis.map(s => '<li>' + esc(aplica(s)) + '</li>').join('') + '</ul>';
+  if (e.prompt) h += '<h3>Prompt sugerido</h3>' + bloco('Cole no início da sessão', e.prompt);
+  h += '</div>';
+  $('#conteudo').innerHTML = h;
+  document.querySelectorAll('.steps button').forEach(b => b.onclick = () => { etapaAtual = +b.dataset.i; renderConteudo(); });
+  ligaCopiar();
+}
+function ligaCopiar() {
+  document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+    const ok = () => { b.textContent = 'copiado'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'copiar'; b.classList.remove('ok'); }, 1400); };
+    const alt = () => { const ta = document.createElement('textarea'); ta.value = b.dataset.t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) {} ta.remove(); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(b.dataset.t).then(ok, alt); else alt();
+  });
+}
+function busca(q) {
+  q = q.trim().toLowerCase();
+  if (q.length < 2) { $('#resultados').innerHTML = ''; return; }
+  const hits = [];
+  C.temas.forEach(t => t.etapas.forEach((e, i) => {
+    const txt = [t.nome, e.nome, e.objetivo, ...(e.ler || []), ...(e.entregaveis || []), ...((e.executar || []).map(x => x.desc + ' ' + x.cmd)), e.prompt || ''].join(' ').toLowerCase();
+    if (txt.includes(q)) hits.push({ t, i, e });
+  }));
+  $('#resultados').innerHTML = '<div class="card res"><h3>' + hits.length + ' resultado(s)</h3><ul>' +
+    hits.map(h => '<li><button data-t="' + h.t.id + '" data-i="' + h.i + '">' + h.t.icone + ' ' + esc(h.t.nome) + ' › ' + (h.i + 1) + '. ' + esc(h.e.nome) + '</button></li>').join('') + '</ul></div>';
+  document.querySelectorAll('.res button').forEach(b => b.onclick = () => { temaAtual = b.dataset.t; etapaAtual = +b.dataset.i; renderNav(); renderConteudo(); });
+}
+$('#titulo').textContent = C.titulo; $('#versao').textContent = 'versão ' + C.versao;
+$('#regras').innerHTML = C.regras.map(r => '<li>' + esc(r) + '</li>').join('');
+$('#busca').oninput = e => busca(e.target.value);
+renderVars(); renderNav(); renderConteudo();
+</script>
+</body>
+</html>

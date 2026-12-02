@@ -27,6 +27,10 @@ Responda sempre em português e chame o usuário de Robson.
 - Skills oficiais da TOTVS (`totvs/engpro-advpl-tlpp-skills`, MIT) instaladas em `C:\TOTVS\.claude\skills\` (origem e commit em `ORIGEM.md`): data-dictionary-lookup, query-builder, code-review, documentation-writer, utf8-to-cp1252-conversion, mvc-generator, entry-point-designer, fwmsexcelxlsx-generator, tlpp-rest-endpoint-generator, advpl-to-tlpp-migration, refactor. As regras deste arquivo (SQL só leitura, compilar só com confirmação) continuam valendo quando uma skill sugerir outra coisa.
 - CLI de compilação: `~/.vscode/extensions/totvs.tds-vscode-2.1.6/node_modules/@totvs/tds-ls/bin/windows/advpls.exe` (autenticação em `C:\TOTVS\tools\tds\auth.ini`).
 
+## Método por tema e etapa (comece por aqui)
+- Fonte única `C:\TOTVS\metodo\catalogo.json` (11 temas, 53 etapas: objetivo, ler, executar, skills, entregáveis, prompt). `metodo\gerar_portal.ps1` gera `portal.html` (interativo: busca, etapas, variáveis, copiar comandos e prompts) e `MAPA.md`, e valida as referências. Skill `metodo`.
+- Ver o portal: configuração `portal-metodo` do `.claude\launch.json` → `http://127.0.0.1:8765/metodo/portal.html` (ou abrir o arquivo no navegador).
+
 ## Estudos
 - Ativo Fixo: `C:\TOTVS\estudos\ativo-fixo-protheus-local.md`. Os bens usam contas de 10 dígitos (1208…) que não existem no plano local; isso precisa ser resolvido antes de contabilizar.
 - **Importação de dados** (implantação e revitalização): `C:\TOTVS\estudos\plano-importacao-dados.md`. Ferramentas em `C:\TOTVS\tools\migracao\` (só leitura): `gerar_layout.ps1` (ficha + modelos a partir do SX3 de qualquer base, com a coluna de integrações), `validar_carga.sql` (V01–V15) e `simular_obrigacoes.sql` (S01–S10). Skill `implantacao-dados`. Arquivos de carga: `;`, ANSI sem BOM, CR+LF, ≤1022 caracteres, datas AAAAMMDD.

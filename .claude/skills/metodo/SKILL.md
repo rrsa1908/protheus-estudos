@@ -1,0 +1,29 @@
+---
+name: metodo
+description: Navegação do método de implantação/revitalização Protheus por tema e etapa. Use quando o Robson disser em que tema ou etapa está ("estamos no diagnóstico", "fase de testes do O2C", "etapa de layouts", "próximo passo do projeto", "o que fazer agora no cliente X"), pedir o roteiro de um tema, o que ler/executar/entregar numa etapa, ou mencionar o portal/catálogo do método.
+---
+
+# Método por tema e etapa
+
+Fonte única: `C:\TOTVS\metodo\catalogo.json` (temas → etapas → objetivo, ler, executar, skills, entregáveis, prompt).
+Visões geradas: `C:\TOTVS\metodo\portal.html` (interativo) e `C:\TOTVS\metodo\MAPA.md`.
+
+## Como agir
+1. Identificar **tema** e **etapa** pelo que o Robson disse. Se não estiver claro, mostrar os temas (ou as etapas do tema) do catálogo e perguntar.
+2. Ler no `catalogo.json` a etapa correspondente e responder com:
+   - o objetivo;
+   - o que ler, abrindo a seção indicada do estudo antes de resumir;
+   - o que executar, com os comandos já preenchidos com cliente, perfil, servidor, banco, sufixo e filial informados;
+   - as skills a acionar;
+   - os entregáveis;
+   - o prompt sugerido, quando houver.
+3. Executar ferramentas só com o perfil e as regras do ambiente: somente leitura; em cloud, seguir a skill `ambiente-cloud`.
+4. Ao terminar uma etapa, indicar a próxima etapa do tema e o que ela pede.
+
+## Manutenção do catálogo
+- Novo estudo, ferramenta, skill ou etapa: editar **só** o `catalogo.json` e rodar `C:\TOTVS\metodo\gerar_portal.ps1`. Ele regera o portal e o mapa e **valida** se todos os arquivos, ferramentas e skills citados existem.
+- Nunca editar `portal.html` nem `MAPA.md` à mão (são gerados). O visual do portal fica em `portal_template.html`.
+- Para ver o portal com os links funcionando: `.claude\launch.json` (configuração "portal-metodo") serve `C:\TOTVS` em `http://127.0.0.1:8765/metodo/portal.html`.
+
+## Cuidados
+- As regras gerais do catálogo valem sempre (ambiente local, sem dados reais no git, sem senhas, confirmação antes de alterar).
