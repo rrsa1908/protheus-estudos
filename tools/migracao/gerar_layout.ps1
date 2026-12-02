@@ -136,6 +136,8 @@ SELECT RTRIM(X3_ORDEM) ordem, RTRIM(X3_CAMPO) campo, RTRIM(X3_TITULO) titulo, RT
   $linhas.Add('ordem;campo;titulo;descricao;tipo;tamanho;decimais;obrigatorio;chave_unica;essencial;integracoes;vai_no_arquivo;contexto;opcoes;consulta_f3;validacao;inicializador;mascara;editavel_quando')
   $cabecalho = New-Object System.Collections.Generic.List[string]
   $essencial = New-Object System.Collections.Generic.List[string]
+  $nucleo    = New-Object System.Collections.Generic.List[string]   # obrigatórios + integração + recomendados (sem os "só browse")
+  $tamCampo  = @{}
   $nObr = 0
   foreach ($c in $campos.Rows) {
     $campo = Limpar $c.campo
@@ -146,7 +148,14 @@ SELECT RTRIM(X3_ORDEM) ordem, RTRIM(X3_CAMPO) campo, RTRIM(X3_TITULO) titulo, RT
     if ($obr) { $nObr++ }
     $integ = if ($Integracao.ContainsKey($campo)) { $Integracao[$campo] -replace '\s*;\s*', ' | ' } else { '' }
     $ehEssencial = $obr -or ((Limpar $c.nobrowse) -eq 'S') -or ($recTab -contains $campo) -or ($integ -ne '')
-    if ($vai) { $cabecalho.Add($campo); if ($ehEssencial) { $essencial.Add($campo) } }
+    $ehNucleo = $obr -or ($recTab -contains $campo) -or ($integ -ne '')
+    # tamanho máximo que o campo ocupa na linha de dados (decimais somam a vírgula)
+    $tamCampo[$campo] = [int]$c.tamanho + $(if ([int]$c.decimais -gt 0) { 1 } else { 0 })
+    if ($vai) {
+      $cabecalho.Add($campo)
+      if ($ehEssencial) { $essencial.Add($campo) }
+      if ($ehNucleo)    { $nucleo.Add($campo) }
+    }
     $valid = @((Limpar $c.valid), (Limpar $c.vlduser)) | Where-Object { $_ } | ForEach-Object { $_ }
     $linhas.Add(((Limpar $c.ordem), $campo, (Limpar $c.titulo), (Limpar $c.descricao), (Limpar $c.tipo), $c.tamanho, $c.decimais,
       $(if ($obr) { 'S' } else { '' }), $(if ($ehChave) { 'S' } else { '' }), $(if ($ehEssencial) { 'S' } else { '' }), $integ, $(if ($vai) { 'S' } else { 'N' }),
@@ -156,11 +165,21 @@ SELECT RTRIM(X3_ORDEM) ordem, RTRIM(X3_CAMPO) campo, RTRIM(X3_TITULO) titulo, RT
   [IO.File]::WriteAllLines((Join-Path $Saida "${t}_dicionario.csv"), $linhas, $utf8Bom)
   # Modelos de carga em ANSI (Windows-1252) sem BOM: é o que o Protheus/MILE lê. BOM gruda lixo no 1º campo.
   [IO.File]::WriteAllText((Join-Path $Saida "${t}_modelo_completo.csv"), ($cabecalho -join ';') + "`r`n", $ansi)
+  # O limite de 1022 caracteres do MILE vale para a LINHA DE DADOS: mede-se pela soma dos tamanhos + separadores.
+  $maxLinha = { param($lista) if ($lista.Count -eq 0) { 0 } else { ($lista | ForEach-Object { $tamCampo[$_] } | Measure-Object -Sum).Sum + $lista.Count - 1 } }
+  $avisoEss = ''
+  if ((& $maxLinha $essencial) -gt 1022 -and $nucleo.Count -lt $essencial.Count) {
+    $avisoEss = "   Modelo essencial de $t reduzido (tirados os campos que entravam só por estar no browse): a linha passaria de 1022 caracteres."
+    $essencial = $nucleo
+  }
+  $maxEss = & $maxLinha $essencial
   [IO.File]::WriteAllText((Join-Path $Saida "${t}_modelo_essencial.csv"), ($essencial -join ';') + "`r`n", $ansi)
-  $tamLinha = ($cabecalho -join ';').Length
+  $tamLinha = & $maxLinha $cabecalho
   $resumo.Add(("{0} - {1}: {2} campos ({3} obrigatórios, {4} no modelo essencial); chave única {5}; compartilhamento {6}/{7}/{8}; tabela física {9}" -f `
     $t, (Limpar $r2.nome), $campos.Rows.Count, $nObr, $essencial.Count, (Limpar $r2.unico), (Limpar $r2.modo), (Limpar $r2.modoun), (Limpar $r2.modoemp), (Limpar $r2.arquivo)))
-  if ($tamLinha -gt 1022) { $resumo.Add("   ATENÇÃO: o cabeçalho completo de $t tem $tamLinha caracteres (> 1022, limite do MILE): use o modelo essencial ou divida a carga.") }
+  if ($avisoEss) { $resumo.Add($avisoEss) }
+  $resumo.Add("   Linha de dados máxima: essencial $maxEss caracteres; completo $tamLinha (limite do MILE: 1022).")
+  if ($maxEss -gt 1022) { $resumo.Add("   ATENÇÃO: mesmo o essencial de $t pode passar de 1022 caracteres com os campos cheios: dividir em duas cargas (chave + bloco 1; chave + bloco 2, com adapter MVC em alteração).") }
 }
 $cn.Close()
 [IO.File]::WriteAllLines((Join-Path $Saida 'LEIA-ME.txt'), $resumo, $utf8Bom)
