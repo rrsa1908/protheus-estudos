@@ -15,6 +15,11 @@
 !/fontes/
 !/RELCAR01.PRW
 
+# Skills do Claude Code (só a pasta skills; settings locais ficam fora)
+!/.claude/
+/.claude/*
+!/.claude/skills/
+
 # --- segredos: nunca versionar ---
 # auth.ini guarda a senha do admin do Protheus usada pelo TDS-LS CLI.
 auth.ini

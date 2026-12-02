@@ -20,6 +20,7 @@ Responda sempre em português e chame o usuário de Robson.
 - VS Code com TOTVS Developer Studio (`totvs.tds-vscode`); servidor **LOCAL** = 127.0.0.1:1257, secure=1, ambiente `ENVIRONMENT`, usuário `ADMIN` (`~/.totvsls/servers.json`).
 - Includes: `C:\TOTVS\Erp\Protheus\include` (há outra cópia em `C:\TOTVS\Protheus\Protheus\include`).
 - Fontes de projetos: `C:\TOTVS\.vscode\` (Oficial por módulo, ATUAL2410, Fontes 12.1.2210, OTG, UPCSV…).
+- Skills oficiais da TOTVS (`totvs/engpro-advpl-tlpp-skills`, MIT) instaladas em `C:\TOTVS\.claude\skills\` (origem e commit em `ORIGEM.md`): data-dictionary-lookup, query-builder, code-review, documentation-writer, utf8-to-cp1252-conversion, mvc-generator, entry-point-designer, fwmsexcelxlsx-generator, tlpp-rest-endpoint-generator, advpl-to-tlpp-migration, refactor. As regras deste arquivo (SQL só leitura, compilar só com confirmação) continuam valendo quando uma skill sugerir outra coisa.
 - CLI de compilação: `~/.vscode/extensions/totvs.tds-vscode-2.1.6/node_modules/@totvs/tds-ls/bin/windows/advpls.exe` (autenticação em `C:\TOTVS\tools\tds\auth.ini`).
 
 ## Estudos

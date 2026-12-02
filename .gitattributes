@@ -3,6 +3,7 @@
 # Scripts do Windows ficam em CRLF.
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
+*.bat text eol=crlf
 # Fontes ADVPL/TLPP são arquivos ANSI do Windows: sem conversão.
 *.prw -text
 *.PRW -text
