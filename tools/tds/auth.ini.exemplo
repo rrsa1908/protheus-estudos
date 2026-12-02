@@ -1,0 +1,12 @@
+; Modelo do auth.ini usado pelo TDS-LS CLI (compilar.ps1, aplicar_patch.ps1, upd_job.sh).
+; Copie para auth.ini e preencha psw com a senha do usuario ADMIN do Protheus local.
+; O auth.ini real nao vai para o git (esta no .gitignore).
+[authentication]
+action=authentication
+server=127.0.0.1
+port=1257
+secure=1
+build=7.00.240223P
+environment=ENVIRONMENT
+user=ADMIN
+psw=

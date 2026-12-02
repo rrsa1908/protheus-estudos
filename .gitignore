@@ -1,0 +1,27 @@
+# Repositório de estudos do Protheus local (C:\TOTVS).
+# Tudo é ignorado por padrão; só entra o que estiver liberado com "!".
+# Assim ERP, RPO, Protheus_Data, DBAccess, License Server, pacotes e backups nunca entram.
+
+/*
+
+# --- liberado ---
+!/.gitignore
+!/README.md
+!/CLAUDE.md
+!/.github/
+!/estudos/
+!/tools/
+!/fontes/
+!/RELCAR01.PRW
+
+# --- segredos: nunca versionar ---
+# auth.ini guarda a senha do admin do Protheus usada pelo TDS-LS CLI.
+auth.ini
+auth.ini.*
+!auth.ini.exemplo
+*.bak*
+
+# --- logs e saídas temporárias ---
+tools/tds/logs/
+tools/appserver_console.log
+*.out

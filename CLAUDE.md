@@ -1,0 +1,32 @@
+# Protheus local do Robson (C:\TOTVS)
+
+Responda sempre em português e chame o usuário de Robson.
+
+## Regras
+- Este é o ambiente **local de testes**. Ele **não** tem relação com a produção da empresa (a "Live", no projeto `C:\Users\rrsa\code\dashboard_totvs`). Não acesse aquele projeto, os scripts dele nem as conexões de banco dele.
+- Não altere `.ini`, RPO, dicionário (SX) nem dados sem pedido explícito do Robson. Antes de editar um `.ini`, faça backup (`arquivo.bak_AAAAMMDD_motivo`).
+- Compilar no RPO, aplicar patch ou reiniciar o AppServer: só depois de confirmar com o Robson.
+- Consultas ao banco são **somente leitura**, salvo pedido explícito.
+
+## Ambiente
+- AppServer: `C:\TOTVS\Erp\Protheus\appserver\appserver.exe`, executado com `-console` (o serviço `.TOTVS_PROTHEUS` fica parado). Versão 24.3.1.9, build 7.00.240223P-20260715. Release 12.1.2510.
+- appserver.ini: um ambiente, `ENVIRONMENT`. RootPath `C:\TOTVS\ERP\Protheus_Data`, StartPath `\system\`, SourcePath `C:\TOTVS\ERP\Protheus\apo\2510`, RPO custom `apo\mycustom.rpo`. Cópias: `appserver.ini.normal_exp2611` (normal) e `appserver.ini.excl_exp2611` (exclusivo: sem REST/jobs, para patch).
+- Portas: TCP/TDS **1257** (multiprotocolo) · SmartClient HTML **8099** (http://localhost:8099) · REST **8080** (`/rest`) · WebAgent 21021 · DBAccess **7890** · License Server Virtual 5555.
+- Banco: MSSQL local, database `TOTVS`, tabelas com sufixo `990` (Grupo **99 – TESTE**, Filial **01 – MATRIZ**). Para ler: `sqlcmd -S localhost -E -d TOTVS -W -Q "..."` (filtrar `D_E_L_E_T_=' '`).
+- Logs: `Protheus_Data\system\error.log` (erros de thread/REST), `appserver\webapp.log`, `DBaccess\dbconsole.log`. O `appserver\console.log` não é atualizado no modo `-console`.
+- Central de Diagnóstico: **Shift+F6** dentro de um módulo; menu ⋮ = Atualizar / Enviar dados / Sincronizar artefatos.
+
+## Desenvolvimento ADVPL / TLPP
+- VS Code com TOTVS Developer Studio (`totvs.tds-vscode`); servidor **LOCAL** = 127.0.0.1:1257, secure=1, ambiente `ENVIRONMENT`, usuário `ADMIN` (`~/.totvsls/servers.json`).
+- Includes: `C:\TOTVS\Erp\Protheus\include` (há outra cópia em `C:\TOTVS\Protheus\Protheus\include`).
+- Fontes de projetos: `C:\TOTVS\.vscode\` (Oficial por módulo, ATUAL2410, Fontes 12.1.2210, OTG, UPCSV…).
+- CLI de compilação: `~/.vscode/extensions/totvs.tds-vscode-2.1.6/node_modules/@totvs/tds-ls/bin/windows/advpls.exe` (autenticação em `C:\TOTVS\tools\tds\auth.ini`).
+
+## Estudos
+- Ativo Fixo: `C:\TOTVS\estudos\ativo-fixo-protheus-local.md`. Os bens usam contas de 10 dígitos (1208…) que não existem no plano local; isso precisa ser resolvido antes de contabilizar.
+
+## Virada e atualização 28/11/2026
+- Procedimento completo: `C:\TOTVS\estudos\procedimentos-20261128.md`. Log: `C:\TOTVS\tools\virada\virada.log`.
+- 12.1.2510: AppServer 24.3.1.9, WebApp 10.2.1, WebAgent 1.1.2, DBAccess 26.1.0.1, License Server Virtual 3.7.2, RPO `apo\2510` (LIB ONCA 16/10/2026 + SmartLink 2.7.6 + expedição contínua de todos os segmentos de nov/2026).
+- Patches em lote: `tools\tds\aplicar_lote.sh`. UPDDISTR automático (job + `upddistr_param.json`): `tools\virada\upd_lote.sh` / `upd_job.sh`.
+- Backups em `C:\TOTVS\backup`; pastas antigas `*_2410`.
