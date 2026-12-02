@@ -6,6 +6,7 @@
 
 # --- liberado ---
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/CLAUDE.md
 !/.github/

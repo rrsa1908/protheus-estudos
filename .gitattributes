@@ -1,0 +1,11 @@
+# Scripts bash precisam de quebra de linha LF, senão o bash não roda.
+*.sh text eol=lf
+# Scripts do Windows ficam em CRLF.
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+# Fontes ADVPL/TLPP são arquivos ANSI do Windows: sem conversão.
+*.prw -text
+*.PRW -text
+*.tlpp -text
+*.prx -text
+*.ch -text
