@@ -24,6 +24,11 @@ Responda sempre em português e chame o usuário de Robson.
 
 ## Estudos
 - Ativo Fixo: `C:\TOTVS\estudos\ativo-fixo-protheus-local.md`. Os bens usam contas de 10 dígitos (1208…) que não existem no plano local; isso precisa ser resolvido antes de contabilizar.
+- Protheus no GitHub (o que estudar, por prioridade): `C:\TOTVS\estudos\github-protheus.md`. Destaques: skills oficiais `totvs/engpro-advpl-tlpp-skills`, relatórios descontinuados na 2510 em `jeanvga/relatorios-protheus-legado`, automação de patch/UPDDISTR em `tgmti/ProtheusAutoUPD`.
+
+## Repositório git
+- `C:\TOTVS` é repositório git, ligado ao GitHub privado `rrsa1908/protheus-estudos` (branch `main`). O `.gitignore` ignora tudo e só libera `estudos/`, `tools/`, `fontes/`, `.github/`, `CLAUDE.md`, `README.md`. O `auth.ini` nunca vai para o git.
+- O push é feito pelo Terminal do app (o login do GitHub abre no navegador). O shell do Claude não consegue abrir esse login.
 
 ## Virada e atualização 28/11/2026
 - Procedimento completo: `C:\TOTVS\estudos\procedimentos-20261128.md`. Log: `C:\TOTVS\tools\virada\virada.log`.
