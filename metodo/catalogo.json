@@ -154,7 +154,7 @@
           "entregaveis": ["Memória de cálculo por cenário (fiscal)"],
           "prompt": "Quero montar a regra de <tributo> para <cenário>. Use o estudo de fórmulas do Configurador: proponha base, alíquota, recursos da regra (mínimo, máximo, arredondamento) e a ordem de dependência, e indique o que validar com o fiscal." },
         { "nome": "Regra de cálculo e escrituração", "objetivo": "Amarrar base, alíquota, perfis, vigência, escrituração e regra financeira (RAD).",
-          "ler": ["estudos/configurador-tributos-formulas.md#5-regra-de-cálculo--documento-fiscal-f2b-recursos-avançados", "estudos/configurador-tributos-reforma.md#4-configuração-do-cbsibs-o-caminho-oficial"],
+          "ler": ["estudos/configurador-tributos-formulas.md#5-regra-de-cálculo--documento-fiscal-f2b-recursos-avançados", "estudos/configurador-tributos-reforma.md#4-configuração-do-cbsibs-o-caminho-oficial", "estudos/manuais/tributos-rad-ibs-cbs.md"],
           "entregaveis": ["Regras em status 'Em teste'"] },
         { "nome": "Testes e aprovação", "objetivo": "Simular no pedido, conferir no FISSV022, aprovar.",
           "ler": ["estudos/configurador-tributos-formulas.md#8-como-validar-uma-fórmula-memória-de-cálculo", "estudos/configurador-tributos-reforma.md#63-matriz-mínima-de-cenários-de-teste-empresa-de-serviços"],

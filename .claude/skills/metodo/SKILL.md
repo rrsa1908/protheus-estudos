@@ -20,6 +20,28 @@ Visões geradas: `C:\TOTVS\metodo\portal.html` (interativo) e `C:\TOTVS\metodo\M
 3. Executar ferramentas só com o perfil e as regras do ambiente: somente leitura; em cloud, seguir a skill `ambiente-cloud`.
 4. Ao terminar uma etapa, indicar a próxima etapa do tema e o que ela pede.
 
+## Manuais do consultor (padrão de documentação)
+Todo passo a passo ou procedimento novo segue o modelo `C:\TOTVS\estudos\modelos\manual-consultor-modelo.md`.
+1. Copiar o modelo para `estudos/manuais/<tema>-<assunto>.md`, com `<tema>` igual ao `id` do tema no catálogo (ex.: `tributos-rad-ibs-cbs.md`).
+2. Preencher as 12 seções:
+   - controle, com o **status de validação**;
+   - visão geral com fluxograma;
+   - pré-requisitos com SQL só de leitura;
+   - decisão;
+   - passo a passo por cenário (menu + campo + valor);
+   - exemplo numérico;
+   - evidências com os IDs de teste (R.., F.., S..);
+   - cuidados;
+   - checklist de produção;
+   - volta atrás;
+   - papéis;
+   - tabelas e fontes com a data da leitura.
+3. Marcar "Validado no ambiente local" só depois de executar o passo a passo no laboratório. Ao validar, subir a versão e registrar no histórico.
+4. Incluir o manual no `ler` da etapa correspondente do `catalogo.json` e rodar `gerar_portal.ps1`.
+5. Ao responder sobre uma etapa que tenha manual, usar o manual como roteiro principal e informar o status de validação dele.
+
+Manuais existentes: `estudos/manuais/tributos-rad-ibs-cbs.md` (RAD do IBS/CBS, só documentação).
+
 ## Manutenção do catálogo
 - Novo estudo, ferramenta, skill ou etapa: editar **só** o `catalogo.json` e rodar `C:\TOTVS\metodo\gerar_portal.ps1`. Ele regera o portal e o mapa e **valida** se todos os arquivos, ferramentas e skills citados existem.
 - Nunca editar `portal.html` nem `MAPA.md` à mão (são gerados). O visual do portal fica em `portal_template.html`.
