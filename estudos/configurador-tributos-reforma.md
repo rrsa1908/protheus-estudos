@@ -111,6 +111,7 @@ Passo a passo baseado no artigo da TOTVS (23/11/2026). Os valores são **exemplo
 6. **Escrituração (`CJ2`):** importar a tabela **cClassTrib IBS/CBS** (vai para a `CKB`) e definir CST/cClassTrib.
    - Em 2026 os valores são informativos.
    - **A partir de 01/01/2027**, para o título nascer com o mesmo total da NF, usar `CJ2_STOTNF = 6` (soma CBS/IBS no total e na duplicata).
+   - Exceção no RAD: no Contas a Pagar com fato gerador competência, usar `5` (soma só no total da nota). Ver `manuais/tributos-rad-ibs-cbs.md`.
 7. **Regra de cálculo (`F2B`):** uma para CBSFED e uma para IBSEST, amarrando tributo, perfis, base, alíquota e escrituração, **com vigência**.
 8. **Regra financeira (opcional, `F2B_RFIN`):** necessária para gerar títulos do tributo, por exemplo no **RAD**.
 9. **Conferir** no pedido de venda e na nota; relatório "Listagem de Conferência de Tributos" (`FISSV022`).
