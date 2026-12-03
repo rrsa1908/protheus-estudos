@@ -117,16 +117,26 @@ Cada tabela de evento tem os mesmos campos de controle:
 - **P2P / Compras:** o INSS retido nos serviços **tomados** vai para o **R-2010**. As retenções de IR, PIS, COFINS e CSLL nos **pagamentos** a fornecedores vão para a série **R-4000**, pelo momento da baixa (`MV_BX10925`).
 
 ## 7. Reforma tributária: Monitor de Eventos (`TAFA635`)
-- A reforma criou cerca de 17 eventos vinculados à NF-e (ex.: 112110 pagamento integral para crédito presumido, 211130 imobilização de item, 110001 cancelamento). Segundo a TDN, **enviar corretamente e no prazo dispensa o recolhimento de IBS e CBS durante 2026**.
+**Passo a passo completo:** `manuais/taf-monitor-eventos-reforma.md` (inclusão individual e em lote, status, correção, cancelamento, guia dos eventos, rejeições, anexo de TI).
+
+- **Eventos da NT NF-e 2025.002 (v1.53, out/2026):** 13 eventos enviados pela empresa, mais o **110001** (cancelamento).
+  - Fornecedor (emitente): 112110, 112120, 112130, 112140, 112150.
+  - Adquirente (destinatário): 211110, 211124, 211128, 211130, 211140, 211150.
+  - Sucessora: 212110, 212120.
+  - O **211120 foi eliminado** (NT v1.40). O 412120 e o 412130 são do Fisco.
+  - Todos são só para **NF-e modelo 55**, autorizados na SVRS, obrigatórios desde jan/2026 quando a situação ocorrer.
+- Segundo a TDN, **enviar corretamente e no prazo é condição para a dispensa do recolhimento de IBS e CBS em 2026**.
 - **Pré-requisitos:**
   - TAF atualizado depois de 01/2026 (envio em lote: 07/2026);
-  - tabelas T7A–T7E (lote: T7I);
-  - rotina `TAFA635` no menu;
-  - **Smart Schedule ativo**;
+  - tabelas T7A–T7E (lote: T7I; log na T7D);
+  - rotina `TAFA635` no menu (`CFGX013`);
+  - **Smart Schedule ativo** (o schedule antigo não transmite);
   - **TSS configurado em `MV_SPEDURL`**;
-  - notas integradas pelo TSI ou pelo Smart Schedule.
-- Hoje, os eventos da reforma são para **NF-e** (mercadorias). Para empresa só de serviços com NFS-e, acompanhar na TDN as próximas fases.
-
+  - parâmetros de eventos e ambiente (homologação/produção) em SIGAFAT > NF-e Sefaz > Outras Ações > Parâmetros > Eventos;
+  - notas integradas pelo TSI ou pelo Smart Schedule, nas tabelas C20, C30 e C35, com `C20_CHVELE` e `C20_UF` preenchidos e IBS/CBS na C35 (`C35_CODTRI` 000031–000033 e 000039–000041 para CBS; 000042–000049 para IBS).
+- **Transmissão:** cada evento vai para a **SPED150** do TSS (status 1 a processar, 2 em processamento, 3 falha de schema, 5 rejeição, 6 autorizado), **um por vez**, mesmo na inclusão em lote.
+- **Evento autorizado não se edita:** só se cancela (110001, mesmo CNPJ e UF do original) e inclui de novo.
+- **Empresa de serviços:** o Monitor não trata NFS-e. Para quem só emite NFS-e, os eventos aparecem nas **NF-e recebidas**, como adquirente: 211130 (imobilização), 211110 (crédito presumido), 211128 (aceite de nota de crédito), 211124 (perda em transporte FOB). Acompanhar na TDN se surgirem eventos para a NFS-e.
 ## 8. Situação no ambiente local
 
 | Item | Situação | Para testar |
@@ -137,6 +147,7 @@ Cada tabela de evento tem os mesmos campos de controle:
 | TSS | `MV_SPEDURL` vazio | Configurar o TSS (pré-requisito de toda transmissão) |
 | Ambientes de transmissão | eSocial, Reinf e DeRE = **2 (testes do governo)** | Correto para laboratório: **nunca** mudar para 1 aqui |
 | Smart Schedule | Não verificado | Necessário para o Monitor de Eventos |
+| Monitor de Eventos (03/12/2026) | Tabelas T7A–T7E **não criadas** no banco; `T7A_CHVELE` e `C20_CHVELE` com 44 no dicionário (sem divergência); `MV_SPEDURL` **vazio** (sem TSS) | Monitor não transmite localmente |
 
 Cada passo acima altera o ambiente (cria estrutura, campos e jobs). Só com pedido do Robson.
 

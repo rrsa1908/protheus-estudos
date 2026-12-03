@@ -40,7 +40,9 @@ Todo passo a passo ou procedimento novo segue o modelo `C:\TOTVS\estudos\modelos
 4. Incluir o manual no `ler` da etapa correspondente do `catalogo.json` e rodar `gerar_portal.ps1`.
 5. Ao responder sobre uma etapa que tenha manual, usar o manual como roteiro principal e informar o status de validação dele.
 
-Manuais existentes: `estudos/manuais/tributos-rad-ibs-cbs.md` (RAD do IBS/CBS, só documentação).
+Manuais existentes (ambos só documentação):
+- `estudos/manuais/tributos-rad-ibs-cbs.md`: RAD do IBS/CBS;
+- `estudos/manuais/taf-monitor-eventos-reforma.md`: Monitor de Eventos da reforma, TAFA635.
 
 ## Manutenção do catálogo
 - Novo estudo, ferramenta, skill ou etapa: editar **só** o `catalogo.json` e rodar `C:\TOTVS\metodo\gerar_portal.ps1`. Ele regera o portal e o mapa e **valida** se todos os arquivos, ferramentas e skills citados existem.

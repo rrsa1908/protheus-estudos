@@ -9,7 +9,7 @@ Use assim:
 
 Os detalhes técnicos continuam nos estudos de origem (coluna "Ver"). Quando um estudo ganhar uma armadilha nova, ela entra também aqui.
 
-Versão 1.0 – 03/12/2026.
+Versão 1.1 – 03/12/2026.
 
 ---
 
@@ -38,7 +38,7 @@ Legenda de **gravidade**: 🔴 para a operação ou gera passivo · 🟠 gera re
 | A02 | Sem aprovador fiscal nomeado; o projeto trava | 🟠 | Pergunta A10 do questionário; marco contratual | Matriz parada há mais de 1 semana | reforma-questionario-e-roteiro |
 | A03 | Legislação ou leiaute muda no meio do projeto | 🟠 | Regras com vigência; aditivo previsto; boletim | Nota técnica ou expedição nova | projeto §5 |
 | A04 | Escopo inclui customização ou outras empresas sem cotar | 🟡 | "Fora do escopo" explícito na proposta | Pedido fora da matriz | projeto §2 |
-| A05 | Dispensa de recolhimento de 2026 perdida | 🔴 | Eventos da reforma em dia (T08) | Monitor de Eventos com pendências | taf-como-funciona |
+| A05 | Dispensa de recolhimento de 2026 perdida | 🔴 | Obrigações acessórias em dia, inclusive os eventos das NF-e (T08). **Serviços:** o Monitor só trata NF-e 55; os eventos aparecem nas NF-e **recebidas** (211130, 211110, 211128, 211124) | Monitor de Eventos com pendências | taf-como-funciona §7; manuais/taf-monitor-eventos-reforma |
 
 ### Fase 1 – Ambiente e atualização
 | ID | Armadilha | Gravidade | Como evitar | Como perceber | Ver |
@@ -105,6 +105,9 @@ Legenda de **gravidade**: 🔴 para a operação ou gera passivo · 🟠 gera re
 | A64 | Transmissão em produção durante os testes | 🔴 | Ambiente de transmissão = 2 até o aceite | Protocolo de produção inesperado | CLAUDE.md / taf |
 | A65 | Período do Reinf fechado sem a retificação | 🟠 | R-2098 para reabrir | Não consegue retificar | taf-como-funciona §9 |
 | A66 | Nota de serviço muda de número (RPS → NFS-e) | 🟡 | Conhecer o comportamento | `C20_NUMDOC` × `FT_NFELETR` | idem |
+| A67 | Evento da reforma com tipo de autor, valor ou item errado (rejeições 574/575, 1096–1101) | 🟠 | Conferir o papel da empresa na nota (emitente × destinatário) e valores ≤ os do item; o Monitor não filtra a nota pelo evento | Status "Falha de envio"; XML de retorno | manuais/taf-monitor-eventos-reforma §5 |
+| A68 | Evento já autorizado e com erro: não há edição | 🔴 | Revisar antes de enviar; corrigir só com o 110001 pelo **mesmo CNPJ e UF** + evento novo | Rejeições 459/460, 1113/1178 no cancelamento | idem §5 e §8 |
+| A69 | Uso de evento eliminado (211120) ou de evento do Fisco (412120/412130) | 🟡 | Guia de eventos da NT v1.53 | Evento na lista do Monitor sem previsão na NT | idem §6 |
 
 ### Fase 7 – Virada de 01/01/2027
 | ID | Armadilha | Gravidade | Como evitar | Como perceber | Ver |
@@ -169,3 +172,4 @@ Legenda de **gravidade**: 🔴 para a operação ou gera passivo · 🟠 gera re
 | Versão | Data | O que mudou |
 |---|---|---|
 | 1.0 | 2026-12-03 | Criação a partir dos estudos, do manual do RAD, do comunicado de 07/12 e do TDN de PIS/COFINS |
+| 1.1 | 2026-12-03 | A67–A69 e ressalva de serviços na A05, a partir do manual do Monitor de Eventos (TAFA635) |

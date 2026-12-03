@@ -35,7 +35,7 @@ Legenda da coluna "Por quê": o que a resposta decide no projeto.
 | B06 | `MV_RTC55` está preenchido? A tabela cClassTrib (`CKB`) foi importada? | Reforma ativa e base de classificação |
 | B07 | Os produtos e serviços têm cadastro limpo (tipo, NCM/NBS, código de serviço)? Quantos estão ativos? | Esforço de saneamento do cClassTrib (T06) |
 | B08 | Quem emite a NFS-e: TSS, integração própria ou emissor da prefeitura? O município já aceita o leiaute nacional com IBS/CBS? | Viabilidade da transmissão; contingência |
-| B09 | O TAF é usado? Para quais obrigações (Reinf, EFD, eventos)? | Integração `C35` e Monitor de Eventos (R10) |
+| B09 | O TAF é usado? Para quais obrigações (Reinf, EFD, eventos)? O Smart Schedule e o TSS estão ativos? A empresa **emite ou recebe NF-e** (modelo 55) com situações que geram evento da reforma: bem para o imobilizado, crédito presumido, nota de crédito, perda em transporte? | Integração `C35` e Monitor de Eventos (R10); escopo dos eventos (`manuais/taf-monitor-eventos-reforma.md`) |
 | B10 | Como o acesso é feito: cloud TOTVS, on-premise, VPN? Teremos usuário próprio? | Perfil de ambiente (skill `ambiente-cloud`) |
 
 ### Bloco C – Financeiro e contabilidade

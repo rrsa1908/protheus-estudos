@@ -181,7 +181,7 @@
         { "nome": "Integração ERP → TAF", "objetivo": "TSI (S_T_A_M_P_) ou Smart Schedule (sem volta); tratar a V5R e os documentos divergentes.",
           "ler": ["estudos/taf-como-funciona.md#2-como-os-dados-entram-integração-erp--taf"], "entregaveis": ["Integração sem erros na V5R"] },
         { "nome": "Eventos e transmissão", "objetivo": "Ciclo de vida: status, versão, recibo atual e anterior, retificação.",
-          "ler": ["estudos/taf-como-funciona.md#4-ciclo-de-vida-de-um-evento-exemplo-reinf-r-2010"], "entregaveis": ["Eventos com status 4"] },
+          "ler": ["estudos/taf-como-funciona.md#4-ciclo-de-vida-de-um-evento-exemplo-reinf-r-2010", "estudos/manuais/taf-monitor-eventos-reforma.md"], "entregaveis": ["Eventos com status 4", "Eventos da reforma (TAFA635) enviados em homologação: R10a–R10f"] },
         { "nome": "Períodos e fechamento", "objetivo": "R-2099/R-4099 só após conferência; R-2098 para reabrir.",
           "ler": ["estudos/taf-como-funciona.md#5-períodos-do-reinf", "estudos/taf-como-funciona.md#6-efd-reinf-para-empresa-de-serviços"], "entregaveis": ["Totalizadores = apuração do Financeiro"] }
       ]

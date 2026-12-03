@@ -124,7 +124,7 @@ Espelho fiscal do ERP: integração TSI/Smart Schedule, eventos, transmissão, p
 |---|---|---|---|---|---|
 | 1 | **Configuração** | Wizard do TAF, TSS (MV_SPEDURL), ambiente de transmissão 2 em teste. | [taf-como-funciona.md](../estudos/taf-como-funciona.md#8-situação-no-ambiente-local) |  | TAF e TSS configurados |
 | 2 | **Integração ERP → TAF** | TSI (S_T_A_M_P_) ou Smart Schedule (sem volta); tratar a V5R e os documentos divergentes. | [taf-como-funciona.md](../estudos/taf-como-funciona.md#2-como-os-dados-entram-integração-erp--taf) |  | Integração sem erros na V5R |
-| 3 | **Eventos e transmissão** | Ciclo de vida: status, versão, recibo atual e anterior, retificação. | [taf-como-funciona.md](../estudos/taf-como-funciona.md#4-ciclo-de-vida-de-um-evento-exemplo-reinf-r-2010) |  | Eventos com status 4 |
+| 3 | **Eventos e transmissão** | Ciclo de vida: status, versão, recibo atual e anterior, retificação. | [taf-como-funciona.md](../estudos/taf-como-funciona.md#4-ciclo-de-vida-de-um-evento-exemplo-reinf-r-2010)<br>[taf-monitor-eventos-reforma.md](../estudos/manuais/taf-monitor-eventos-reforma.md) |  | Eventos com status 4<br>Eventos da reforma (TAFA635) enviados em homologação: R10a–R10f |
 | 4 | **Períodos e fechamento** | R-2099/R-4099 só após conferência; R-2098 para reabrir. | [taf-como-funciona.md](../estudos/taf-como-funciona.md#5-períodos-do-reinf)<br>[taf-como-funciona.md](../estudos/taf-como-funciona.md#6-efd-reinf-para-empresa-de-serviços) |  | Totalizadores = apuração do Financeiro |
 
 <a id="eic"></a>
