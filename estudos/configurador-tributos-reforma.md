@@ -180,6 +180,45 @@ Passo a passo baseado no artigo da TOTVS (23/11/2026). Os valores são **exemplo
 - **Base de cálculo:** validar com o fiscal o que entra e o que sai (ISS, PIS e COFINS no período de convivência).
 - **Retenções atuais** (ISS retido, IR, CSRF, INSS) seguem até sua extinção. Não confundir retenção com RAD.
 
+### 6.5 Desligamento automático de PIS/COFINS em 01/01/2027
+Fonte: TDN "CFGTRIB – Desligamento Automático de PIS/COFINS" (pageId 1103673321, lido em 03/12/2026). A página informa publicação até 30/11/2026 pela expedição contínua do Fiscal; antes disso, o pacote podia ser pedido por ticket.
+
+**Para que serve:** impedir que o Protheus calcule e grave PIS e COFINS em documentos (entrada e saída) com data a partir de 01/01/2027, quando os dois são extintos. Evita passivo, inconsistência na EFD-Contribuições e a revisão manual de TES e fornecedores. Também mantém neutros o custo do estoque e as fórmulas de outros tributos que dependem de PIS/COFINS.
+
+**O desligamento depende de quem calcula:**
+
+| Quem calcula | Como desliga | Efeito |
+|---|---|---|
+| **TES (legado)** | Parâmetro **`MV_DESPICO`** (caractere) com a data de corte, ex. `01/01/2027` | Base, alíquota e valor gravados com **zero**, mesmo com a TES configurada para calcular. **Nenhum título de retenção de PIS/COFINS** no SE2. Para voltar ao legado, esvaziar o parâmetro |
+| **Configurador de Tributos** | `MV_DESPICO` **não** vale. Usa o **`F2B_VIGFIM`** (data final de vigência) de cada regra de cálculo | A regra deixa de calcular depois da data final |
+
+**Facilitador "Altera Regra em Lote":** em Regra de Cálculo – Documentos Fiscais > Outras Ações > Altera Regra em Lote.
+
+| Campo | Uso |
+|---|---|
+| ID Totvs | Tributo cujas regras terão a vigência encerrada (`F2E_IDTRIB`) |
+| Filial | Filiais alcançadas |
+| Nova Data de Vigência | Data final a gravar no `F2B_VIGFIM` |
+| Seleciona Regras | **1 – Automático:** todas as regras do ID e das filiais · **2 – Manual:** escolher as regras numa lista |
+| Gera Excel para conferência | **2 – Sim:** gera um `.XML` (abre no Excel) com filial, tributo, regra, descrição, vigência final anterior e nova |
+
+**Armadilhas:**
+- **A data só pode ser corrigida "para trás".** Se gravar uma data posterior à certa (10/01/27 em vez de 01/01/27), dá para refazer. Se gravar uma data anterior à certa (01/01/27 em vez de 03/01/27), as regras ficam com vigência vencida e o facilitador **não as encontra mais** ("Não existem Regras para atualizar"). Conferir a data antes e gerar sempre o Excel de conferência.
+- **Regras dependentes:** se outra regra (ex.: ICMS) debita ou credita o valor de PIS/COFINS na base, esse valor passa a ser **zero** quando a regra de PIS/COFINS sai de vigência. Revisar as fórmulas que usam `VAL:` de PIS/COFINS (ver `configurador-tributos-formulas.md`), inclusive a base do CBS/IBS do exemplo oficial (seção 4), que subtrai PIS e COFINS.
+- Cliente que calcula PIS/COFINS **parte pela TES e parte pelo Configurador** precisa das duas ações: o `MV_DESPICO` e o fim de vigência no `F2B`.
+
+**Tabelas afetadas:** SF4, SD1, SD2, SF3, SFT, SE1, SE2, FK1, FK2 (regime de caixa), F2B, F2E.
+
+**Na virada de 2027 (cenário R08), incluir:**
+1. Conferir `MV_DESPICO`.
+2. Encerrar com o facilitador as regras de PIS e de COFINS em 31/12/2026, ou na data que o fiscal definir.
+3. Testar uma nota de 2026 (calcula) e uma de 2027 (não calcula; sem retenção no SE2).
+
+**No ambiente local (03/12/2026):**
+- O `MV_DESPICO` já existe (filial em branco), com o conteúdo `" "` gravado literalmente (aspas e espaço). Conferir na interface o que isso significa antes de mudar: a descrição do próprio TDN é ambígua sobre o conteúdo padrão.
+- O campo `F2B_VIGFIM` existe no dicionário.
+- As regras `PISMP` e `COFMP` estão com vigência inicial 01/01/2000 e **sem data final**.
+
 ## 7. Situação no ambiente local
 
 | Item | Situação | Leitura |
