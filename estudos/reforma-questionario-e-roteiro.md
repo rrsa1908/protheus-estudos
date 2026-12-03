@@ -75,7 +75,7 @@ Legenda da coluna "Por quê": o que a resposta decide no projeto.
 ### Passo 2 – Diagnóstico (1 a 2 semanas)
 1. Conectar no ambiente (skill `ambiente-cloud`, ação Testar). Tudo **somente leitura**.
 2. Rodar:
-   - `auditar_configurador.sql` (C01–C08);
+   - `auditar_configurador.sql` (C01–C12);
    - `o2c_servicos.sql` (Q01–Q14);
    - consultas de `MV_RTC55`, `MV_TIPIMP`, versão do RPO e produtos sem cClassTrib.
 3. Aplicar o questionário em reunião (fiscal, TI, financeiro).
@@ -118,7 +118,7 @@ Legenda da coluna "Por quê": o que a resposta decide no projeto.
 **Entrega:** relatório de encerramento e calendário da sustentação.
 
 ### Passo 9 – Sustentação (contínuo)
-1. **Todo mês:** conferência T05–T08, auditoria C01–C08, alterações do Audit Trail, boletim de expedição e legislação.
+1. **Todo mês:** conferência T05–T08, auditoria C01–C12, alterações do Audit Trail, boletim de expedição e legislação.
 2. **A cada mudança legal** (2027, 2029–2033): nova regra com vigência, testada antes da data.
 3. **A cada trimestre:** reunião de saúde fiscal.
 

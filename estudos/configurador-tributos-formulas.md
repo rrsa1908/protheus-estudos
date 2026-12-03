@@ -7,7 +7,7 @@ Versão 1 · 01/12/2026 · **Documento interno**. Complementa [`configurador-tri
 - TDN: [Boas práticas das regras de cálculo](https://tdn.totvs.com/pages/viewpage.action?pageId=887731155), [Cálculos no Configurador](https://tdn.totvs.com/pages/viewpage.action?pageId=676039354), [Impostos retidos em prestação de serviços](https://tdn.totvs.com/pages/viewpage.action?pageId=758506302), [Código de serviço do ISS por perfil de operação](https://tdn.totvs.com/pages/viewpage.action?pageId=883676152);
 - base legal: [Reforma Tributária – Ministério da Fazenda](https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria) (EC 132/2023, LC 214/2025) e o [simulador de alíquotas do IBS/CBS](https://datanalytics.worldbank.org/simvat/).
 
-**Ferramenta:** [`tools/diagnostico/auditar_configurador.sql`](../tools/diagnostico/auditar_configurador.sql), auditoria só leitura das regras e fórmulas (C01–C08).
+**Ferramenta:** [`tools/diagnostico/auditar_configurador.sql`](../tools/diagnostico/auditar_configurador.sql), auditoria só leitura das regras e fórmulas (C01–C12).
 
 > **Aviso:** as alíquotas e fórmulas dos exemplos ilustram **a técnica**. O enquadramento de cada operação (base, alíquota, retenção, redução) deve ser validado pelo fiscal ou contador do cliente e pela legislação vigente.
 

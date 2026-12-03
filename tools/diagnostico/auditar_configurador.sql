@@ -65,4 +65,78 @@ SELECT RTRIM(E.F2E_TRIB) tributo, LEFT(RTRIM(E.F2E_DESC),60) descricao
  WHERE E.D_E_L_E_T_ = ' '
    AND NOT EXISTS (SELECT 1 FROM F2B$(SUF) B WHERE B.D_E_L_E_T_ = ' ' AND B.F2B_TRIB = E.F2E_TRIB)
  ORDER BY E.F2E_TRIB;
+
+GO
+PRINT '=== C09 RAD: regras de CBS/IBS e vínculo financeiro (F2B_RFIN -> FKK -> FKL). Sem F2B_RFIN = sem RAD';
+SELECT RTRIM(B.F2B_REGRA) regra, RTRIM(B.F2B_TRIB) tributo, B.F2B_VIGINI vig_ini, B.F2B_VIGFIM vig_fim,
+       RTRIM(B.F2B_RFIN) r_financ,
+       CASE WHEN RTRIM(B.F2B_RFIN) = '' THEN '(sem RAD)' WHEN K.FKK_CODIGO IS NULL THEN '!! FKK inexistente' ELSE 'ok' END situacao,
+       CASE K.FKK_CART WHEN '1' THEN 'Pagar' WHEN '2' THEN 'Receber' ELSE '' END carteira,
+       CASE K.FKK_FATGER WHEN '1' THEN 'Competência' WHEN '2' THEN 'Caixa' ELSE '' END fato_gerador,
+       CASE K.FKK_VLNOTA WHEN '1' THEN 'Subtrair' WHEN '2' THEN 'Somar' WHEN '3' THEN 'Sem ação' ELSE '' END vlr_titulo,
+       K.FKK_PROVIS provisao, RTRIM(L.FKL_TIPMOV) tp_mov, RTRIM(L.FKL_TIPO) tipo_titulo, J.CJ2_STOTNF stotnf
+  FROM F2B$(SUF) B
+  LEFT JOIN F2E$(SUF) E ON E.D_E_L_E_T_ = ' ' AND E.F2E_TRIB = B.F2B_TRIB
+  LEFT JOIN FKK$(SUF) K ON K.D_E_L_E_T_ = ' ' AND K.FKK_CODIGO = B.F2B_RFIN AND RTRIM(B.F2B_RFIN) <> ''
+  LEFT JOIN FKL$(SUF) L ON L.D_E_L_E_T_ = ' ' AND L.FKL_CODIGO = K.FKK_CODFKL
+  LEFT JOIN CJ2$(SUF) J ON J.D_E_L_E_T_ = ' ' AND J.CJ2_CODIGO = B.F2B_CODESC
+ WHERE B.D_E_L_E_T_ = ' '
+   AND (B.F2B_TRIB LIKE '%CBS%' OR B.F2B_TRIB LIKE '%IBS%' OR E.F2E_IDTRIB IN ('000060','000061','000062'))
+ ORDER BY B.F2B_TRIB, B.F2B_VIGINI;
+
+GO
+PRINT '=== C10 RAD: combinações incoerentes de CJ2_STOTNF x FKK (o sistema não valida)';
+SELECT RTRIM(B.F2B_REGRA) regra, RTRIM(B.F2B_TRIB) tributo, J.CJ2_STOTNF stotnf,
+       K.FKK_CART cart, K.FKK_FATGER fatger, K.FKK_VLNOTA vlnota,
+       CASE
+         WHEN K.FKK_FATGER = '1' AND J.CJ2_STOTNF = '6' AND K.FKK_VLNOTA = '2'
+              THEN 'CRÍTICO: competência + STOTNF 6 + VLNOTA 2 soma o tributo 2x no título'
+         WHEN K.FKK_CART = '1' AND K.FKK_FATGER = '1' AND (J.CJ2_STOTNF <> '5' OR K.FKK_VLNOTA <> '3')
+              THEN 'Pagar/competência: esperado STOTNF 5 e VLNOTA 3 (Sem ação)'
+         WHEN K.FKK_CART = '1' AND K.FKK_FATGER = '2' AND (J.CJ2_STOTNF <> '6' OR K.FKK_VLNOTA <> '1')
+              THEN 'Pagar/caixa: esperado STOTNF 6 e VLNOTA 1 (Subtrair)'
+         WHEN K.FKK_CART = '2' AND J.CJ2_STOTNF <> '6'
+              THEN 'Receber: esperado STOTNF 6'
+         WHEN K.FKK_CART = '2' AND K.FKK_FATGER = '1' AND K.FKK_VLNOTA <> '3'
+              THEN 'Receber/competência: esperado VLNOTA 3 (Sem ação)'
+         WHEN K.FKK_CART = '2' AND K.FKK_FATGER = '2' AND K.FKK_VLNOTA <> '1'
+              THEN 'Receber/caixa: esperado VLNOTA 1 (Subtrair)'
+       END alerta
+  FROM F2B$(SUF) B
+  JOIN FKK$(SUF) K ON K.D_E_L_E_T_ = ' ' AND K.FKK_CODIGO = B.F2B_RFIN
+  LEFT JOIN CJ2$(SUF) J ON J.D_E_L_E_T_ = ' ' AND J.CJ2_CODIGO = B.F2B_CODESC
+ WHERE B.D_E_L_E_T_ = ' ' AND RTRIM(B.F2B_RFIN) <> ''
+   AND (   (K.FKK_FATGER = '1' AND J.CJ2_STOTNF = '6' AND K.FKK_VLNOTA = '2')
+        OR (K.FKK_CART = '1' AND K.FKK_FATGER = '1' AND (ISNULL(J.CJ2_STOTNF,'') <> '5' OR K.FKK_VLNOTA <> '3'))
+        OR (K.FKK_CART = '1' AND K.FKK_FATGER = '2' AND (ISNULL(J.CJ2_STOTNF,'') <> '6' OR K.FKK_VLNOTA <> '1'))
+        OR (K.FKK_CART = '2' AND ISNULL(J.CJ2_STOTNF,'') <> '6')
+        OR (K.FKK_CART = '2' AND K.FKK_FATGER = '1' AND K.FKK_VLNOTA <> '3')
+        OR (K.FKK_CART = '2' AND K.FKK_FATGER = '2' AND K.FKK_VLNOTA <> '1'));
+
+GO
+PRINT '=== C11 Desligamento de PIS/COFINS em 2027: MV_DESPICO (cálculo pela TES) e regras do Configurador ainda vigentes depois de 31/12/2026';
+SELECT RTRIM(X6_FIL) filial, X6_VAR parametro, RTRIM(X6_CONTEUD) conteudo
+  FROM SX6$(SUF) WHERE D_E_L_E_T_ = ' ' AND X6_VAR = 'MV_DESPICO';
+SELECT RTRIM(F2B_REGRA) regra, RTRIM(F2B_TRIB) tributo, F2B_VIGINI vig_ini,
+       CASE WHEN F2B_VIGFIM = '' THEN '(sem data final)' ELSE F2B_VIGFIM END vig_fim
+  FROM F2B$(SUF)
+ WHERE D_E_L_E_T_ = ' '
+   AND (F2B_TRIB IN ('PIS','COF','COFINS','PISRET','COFRET') OR F2B_TRIB LIKE 'PIS%' OR F2B_TRIB LIKE 'COF%')
+   AND (F2B_VIGFIM = '' OR F2B_VIGFIM > '20261231')
+ ORDER BY F2B_TRIB, F2B_REGRA;
+
+GO
+PRINT '=== C12 Fórmulas que usam VAL:/BAS:/ALQ: de regras de PIS/COFINS (ficam com zero quando PIS/COFINS sai de vigência)';
+SELECT RTRIM(C.CIN_TREGRA) tipo, RTRIM(C.CIN_CODIGO) formula, LEFT(RTRIM(C.CIN_DESCR),40) descricao,
+       RTRIM(B.F2B_REGRA) regra_pis_cofins,
+       LEFT(REPLACE(REPLACE(CAST(CAST(C.CIN_FORMUL AS varbinary(max)) AS varchar(max)), CHAR(13), ' '), CHAR(10), ' '), 200) texto
+  FROM CIN$(SUF) C
+  JOIN F2B$(SUF) B ON B.D_E_L_E_T_ = ' '
+       AND (B.F2B_TRIB LIKE 'PIS%' OR B.F2B_TRIB LIKE 'COF%')
+       AND (   CAST(CAST(C.CIN_FORMUL AS varbinary(max)) AS varchar(max)) LIKE '%VAL:' + RTRIM(B.F2B_REGRA) + '%'
+            OR CAST(CAST(C.CIN_FORMUL AS varbinary(max)) AS varchar(max)) LIKE '%BAS:' + RTRIM(B.F2B_REGRA) + '%'
+            OR CAST(CAST(C.CIN_FORMUL AS varbinary(max)) AS varchar(max)) LIKE '%ALQ:' + RTRIM(B.F2B_REGRA) + '%')
+ WHERE C.D_E_L_E_T_ = ' ' AND RTRIM(C.CIN_TREGRA) NOT IN ('0','9')
+   AND RTRIM(C.CIN_CODIGO) NOT LIKE '%:' + RTRIM(B.F2B_REGRA)   -- ignora as fórmulas da própria regra (ISE:/OUT:)
+ ORDER BY C.CIN_CODIGO;
 GO

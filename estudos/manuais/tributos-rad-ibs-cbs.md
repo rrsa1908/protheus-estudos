@@ -49,7 +49,7 @@ flowchart LR
 - [ ] Regras fiscais de **CBS, IBS Estadual e IBS Municipal** já calculando corretamente (`configurador-tributos-reforma.md`, seção 4).
 - [ ] **Mapeamento com o fiscal:** quais fornecedores e quais clientes têm acordo de RAD.
 
-Consulta de conferência (só leitura; sufixo 990 no ambiente local):
+Auditoria pronta: `tools/diagnostico/auditar_configurador.sql` **C09** (vínculo F2B_RFIN → FKK → FKL) e **C10** (STOTNF × FKK incoerentes). Consulta de conferência (só leitura; sufixo 990 no ambiente local):
 ```sql
 -- P01 parâmetro e tipos de título
 SELECT X6_VAR, X6_CONTEUD FROM SX6990 WHERE X6_VAR = 'MV_TIPIMP' AND D_E_L_E_T_ = ' ';
@@ -98,7 +98,7 @@ Cenário: o cliente compra de um fornecedor com acordo de RAD. Configuração no
 4. **Cadastre a Regra de Retenção.** Regras Financeiras > Regra Retenção > Incluir.
    - Cumulatividade: **1 – Não acumula**.
 5. **Cadastre a Regra Financeira.** Regras Financeiras > Regra Financeira > Incluir.
-   - Dados Gerais: carteira **2 – Pagar**; `FKK_FATGER` e `FKK_VLNOTA` conforme a seção 3.
+   - Dados Gerais: carteira **1 – Pagar** (`FKK_CART`: 1=Pagar, 2=Receber no dicionário local; o manual de referência citava "2 – Pagar"); `FKK_FATGER` e `FKK_VLNOTA` conforme a seção 3.
    - Regras Gerais: vincular as regras de Vencimento, Título e Retenção (passos 2 a 4).
    - Contábil: usar a **Variável CTB** no valor do Lançamento Padrão.
 6. **Vincule a Regra Financeira** no campo `F2B_RFIN` da regra de CBS, de IBS Estadual e de IBS Municipal. **Sem o vínculo não há RAD.**
@@ -116,7 +116,7 @@ Cenário: o cliente vende para um comprador que fará o RAD. A nota sai pelo `MA
    - Caixa: tipo de movimento **2 – Impostos**, com `CBS`, `IBE` e `IBM`.
 4. **Cadastre a Regra de Retenção**, com Cumulatividade **1 – Não acumula**.
 5. **Cadastre a Regra Financeira.**
-   - Dados Gerais: carteira **Receber**; `FKK_FATGER` e `FKK_VLNOTA` conforme a seção 3.
+   - Dados Gerais: carteira **2 – Receber**; `FKK_FATGER` e `FKK_VLNOTA` conforme a seção 3.
    - Regras Gerais: vincular as regras de Título e Retenção. A documentação não cita regra de vencimento para o Receber.
    - Contábil: Variável CTB no Lançamento Padrão.
 6. **Vincule a Regra Financeira** no `F2B_RFIN` de cada tributo.

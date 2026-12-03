@@ -5,7 +5,7 @@ Documento-base para iniciar um projeto ou um atendimento recorrente. Ele junta o
 - `configurador-tributos-formulas.md`: fórmulas de base e alíquota;
 - `taf-como-funciona.md`: TSI, eventos e Reinf;
 - `obrigacoes-fiscais-implantacao.md`: simulação em 3 níveis;
-- `tools/diagnostico/auditar_configurador.sql`: auditoria C01–C08.
+- `tools/diagnostico/auditar_configurador.sql`: auditoria C01–C12.
 
 Valores, alíquotas e prazos legais são **sempre** confirmados pelo fiscal ou contador do cliente e pela legislação vigente. A consultoria configura, testa e evidencia; a decisão tributária é do cliente.
 
@@ -31,7 +31,7 @@ Segue o tema **tributos** do método (`metodo/catalogo.json`), integrado aos tem
 
 | Fase | Objetivo | Atividades principais | Entregáveis | Ferramentas que já temos |
 |---|---|---|---|---|
-| **0. Diagnóstico** (1–2 sem.) | Saber onde o cliente está | Versão do RPO/expedição; `MV_RTC55`; tributos e regras atuais (F2E/F2B); quem calcula PIS, COFINS e ISS (TES × Configurador); produtos sem cClassTrib; TSS e NFS-e do município; TAF em uso? | Relatório de diagnóstico com lacunas e riscos; proposta da fase 1 em diante | `auditar_configurador.sql` (C01–C08), `o2c_servicos.sql`, `data-dictionary-lookup`, skill `ambiente-cloud` |
+| **0. Diagnóstico** (1–2 sem.) | Saber onde o cliente está | Versão do RPO/expedição; `MV_RTC55`; tributos e regras atuais (F2E/F2B); quem calcula PIS, COFINS e ISS (TES × Configurador); produtos sem cClassTrib; TSS e NFS-e do município; TAF em uso? | Relatório de diagnóstico com lacunas e riscos; proposta da fase 1 em diante | `auditar_configurador.sql` (C01–C12), `o2c_servicos.sql`, `data-dictionary-lookup`, skill `ambiente-cloud` |
 | **1. Atualização** (1 sem.) | Base técnica pronta | Patches e expedição contínua (inclusive Backoffice dez/2026 para o RAD); UPDDISTR; tabela cClassTrib (CKB) | Ambiente de homologação atualizado, com evidência | `aplicar_lote.sh`, `upd_lote.sh`, procedimento 28/11/2026 |
 | **2. Desenho** (1 sem.) | Decidir com o fiscal | Mapa operação × CST/cClassTrib; fórmula da base (serviços: ISS, PIS, COFINS); RAD sim/não; nomenclatura; ordem de dependência | **Matriz de regras aprovada** pelo fiscal (memória de cálculo assinada, controle T04) | `configurador-tributos-formulas.md` |
 | **3. Configuração** (1–2 sem.) | Montar em homologação | Tributos (F2E), perfis (F20–F26), base (F27), alíquota (F28), escrituração (CJ2), regras (F2B) com vigência; regra financeira, se houver RAD; cadastro cClassTrib nos produtos | Regras configuradas; carga de cClassTrib conferida | `gerar_layout.ps1`, `validar_carga.sql` |
@@ -62,7 +62,7 @@ Segue o tema **tributos** do método (`metodo/catalogo.json`), integrado aos tem
 | Todo mês, até o dia 5 útil | **Conferência mensal**: `FISSV022` × apuração × contabilidade × TAF `C35` | Controle T05 |
 | Todo mês | Produtos ativos sem cClassTrib; notas sem CBS/IBS onde deveria haver | Controles T06 e T07 |
 | Todo mês | Monitor de Eventos sem pendência (condição para a dispensa em 2026) | Controle T08 |
-| Todo mês | Auditoria do Configurador (C01–C08) e relatório de alterações (Audit Trail) | Controles T01 e T02 |
+| Todo mês | Auditoria do Configurador (C01–C12) e relatório de alterações (Audit Trail) | Controles T01 e T02 |
 | Mensal ou quinzenal | Leitura da expedição contínua e das notas técnicas; avaliação de impacto | Boletim ao cliente |
 | Por evento legal | Nova regra com vigência (2027, 2029, 2030, 2031, 2032, 2033) testada **antes** da data | Controle T03, matriz R01–R10 |
 | Trimestral | Reunião de saúde fiscal: indicadores, riscos, roadmap da transição | Relatório executivo |
@@ -114,7 +114,7 @@ As horas não usadas no mês podem acumular por um prazo curto (ex.: 1 mês). O 
 | Risco | Mitigação |
 |---|---|
 | Legislação ou leiaute muda no meio do projeto | Regras por vigência; boletim; aditivo previsto |
-| Duas fontes de cálculo (TES/customização × Configurador) | Diagnóstico C01–C08; regra "uma fonte por tributo" |
+| Duas fontes de cálculo (TES/customização × Configurador) | Diagnóstico C01–C12; regra "uma fonte por tributo" |
 | Cadastro sem cClassTrib | Carga validada antes da virada (T06) |
 | Município ou TSS sem suporte à NFS-e com IBS/CBS | Verificar na fase 0; plano de contingência |
 | Cliente não aprova a matriz a tempo | Marco contratual; o projeto pausa sem penalidade para a consultoria |
