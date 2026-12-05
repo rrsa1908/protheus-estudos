@@ -15,6 +15,12 @@ Outros pontos que entram na mesma janela, vistos no levantamento de 03/12/2026:
 - **RPO de 1,9 GB** (`apo\2510\tttm120.rpo`): desfragmentação pendente desde 28/11.
 - Menus 2510 (`25-10-06-BRA-MENUS_12_1_2510.ZIP`): pendente desde 28/11.
 
+Itens acrescentados em 05/12/2026, a partir da leitura do comunicado TOTVS Informa (02/12) e das notícias de Protheus trocadas na consultoria:
+- **Desligamento automático de PIS/COFINS** (TDN pageId 1103673321): a TDN anuncia a publicação para **30/11/2026** na expedição contínua do **Fiscal** (confirmar no portal se saiu). É depois da virada de 28/11, então não está no ambiente local.
+- **NFS-e padrão nacional, NT 009/2026 v1.04** (pacote de 03/11/2026, troca de `vDedRed`/`gReeRepRes` pelo bloco `vAjusteBC` com código de 3 dígitos): fica depois da última Backoffice aplicada (31/10). Entra junto com a Backoffice de dez/2026.
+- **Release 12.1.2610** lançado na Semana Protheus 2026 (27/10). Não entra nesta janela: avaliar migração 2510 → 2610 à parte, com o plano `virada-versao-plano.md`.
+- **IBS/CBS na base do ICMS a partir de 2027** (atos de AL, DF, ES, MG, PR, PE, RS e SP; em SP, RC 32.303/2025, 32.931/2025, 33.083/2026 e 40.123/2026): é configuração e estudo, não pacote. Avaliar depois da janela, no laboratório CBS/IBS.
+
 ## 2. Situação antes (03/12/2026)
 | Componente | Versão atual | Ação |
 |---|---|---|
@@ -34,7 +40,7 @@ Baixar em `C:\TOTVS\pacotes\12.1.2510\expedicao_2026-12\`. Busca no portal por p
 2. WebApp: `webapp.dll` novo.
 3. Pacote de Apps PO-UI: o completo, que inclui os apps de Livros Fiscais/Configurador.
 4. LIB: a mais recente da 2510 (conferir se já traz o SmartLink ou se ele vem à parte).
-5. Expedição contínua Backoffice de dez/2026 e outros segmentos que tiverem saído depois de 28/11.
+5. Expedição contínua Backoffice de dez/2026 (cobre a NFS-e NT 009/2026 v1.04 e o RAD) e a **expedição contínua Fiscal com o desligamento de PIS/COFINS (30/11/2026)**, além dos outros segmentos que tiverem saído depois de 28/11.
 6. Menus 2510, se ainda não estiver baixado.
 
 Antes de aplicar, ler as notas de cada pacote: versões mínimas de DBAccess e License Server, e a ordem exigida.
@@ -69,6 +75,8 @@ Regras:
 - [ ] `MV_TIPIMP` aceita os tipos do RAD; tabela `CKB990` criada ao abrir a importação da cClassTrib.
 - [ ] `error.log` sem erros novos; RPO com tamanho menor.
 - [ ] Compilação de teste pelo TDS entra no RPO.
+- [ ] Desligamento de PIS/COFINS disponível (rotina do facilitador e campos citados na TDN pageId 1103673321).
+- [ ] NFS-e: o XML da DPS sai com `vAjusteBC` (NT 009/2026 v1.04) quando houver ajuste de base.
 
 ## 6. Volta atrás (rollback)
 1. Parar o AppServer.
@@ -76,7 +84,16 @@ Regras:
 3. Se o UPDDISTR real já tiver rodado, restaurar também o banco (`.bak`), porque o dicionário mudou.
 4. Subir no modo normal e repetir a conferência.
 
-## 7. Depois da janela
+## 7. Vigilância contínua (manter o ambiente em dia)
+Toda semana (dia útil), ler e cruzar com este procedimento:
+- TOTVS Informa, Backoffice/Protheus: comunicados de artefatos e prazos.
+- Central de Atendimento TOTVS: acompanhamento das notas técnicas da reforma (Protheus Fiscal e TSS).
+- Notícias de Protheus trocadas na consultoria (Teams), resumidas sem dados de clientes.
+- Central de Diagnóstico (Shift+F6): o que aparece como **Desatualizado**.
+
+Cada novidade vira uma linha aqui (o que é, data de publicação, se já está no ambiente local, ação).
+
+## 8. Depois da janela
 - Retomar o **laboratório CBS/IBS** (memória `laboratorio-cbs-ibs-pendente`), já no ambiente atualizado.
 - Atualizar `CLAUDE.md` (seção de versões) e as memórias com as versões novas.
 - Na oferta de consultoria: incluir o pré-requisito de artefatos de 07/12/2026 no diagnóstico (questionário B01) e no passo de atualização técnica.
