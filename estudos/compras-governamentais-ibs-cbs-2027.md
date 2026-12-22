@@ -32,10 +32,18 @@ A base do IBS/CBS é o valor do serviço menos os descontos incondicionais e o I
 - No banco local, ainda falta conferir se `AI0_ENTGOV` existe no SX3990 (o SQL Server local estava fora em 18/12).
 - Desenho provável: o ente vai na AI0 e cada destinação tem um perfil de participante com suas regras (CBS reduzida, IBS UF, IBS Mun). Para a exceção presencial, é preciso uma regra ou TES específica.
 
+### 2.1 O que o TDN mostrou em 22/12/2026 (página "CFGTRIB - Compra Governamental", pageId 1096322840)
+- O Configurador trata a compra governamental como **redução adicional de alíquota, multiplicativa**: alíquota efetiva = alíquota × (1 − redução genérica `F28_REDALI`) × (1 − redução adicional **`F28_REDADC`**).
+- A redução adicional só vale quando o **Perfil de Operação** tem o dado adicional **`COMPRA_GOV`** (aba Dados Adicionais de Operação). Sem ele, o `F28_REDADC` é ignorado. O percentual vai para `CJ3_REDADC` na nota.
+- Pré-requisito: release **12.1.2510** com os campos `F28_REDADC` e `CJ3_REDADC` no dicionário.
+- A página principal não cita `AI0_ENTGOV` nem `tpEnteGov`. Hipótese a confirmar na página "Ente Governamental": o `AI0_ENTGOV` identifica o ente para o XML e o `COMPRA_GOV` + `F28_REDADC` fazem o cálculo do redutor.
+- **Consequência para o desenho:** usar o `F28_REDALI` (redução genérica) para o redutor de compra governamental funciona no valor, mas foge do mecanismo documentado e pode não preencher no XML os campos próprios (`pRedutor`, `gTribCompraGov`). Conferir antes de levar para produção.
+- Resumo de todos os temas do Configurador: [`configurador-tdn-p12-temas.md`](configurador-tdn-p12-temas.md).
+
 ## 3. Pendências para fechar
 1. Ler o texto oficial: LC 214, arts. 370, 372, 472 e 473 (compilado no Planalto), Res. Senado 61/2026 e Res. CGIBS 6/2026 (destinação e redutor em 2027–2028).
 2. Montar a tabela final de alíquotas por grupo para 2027 depois de resolver P2 e P3.
-3. Conferir na TDN o tratamento do Protheus (AI0_ENTGOV, redutor no FISA170, pacote).
+3. Conferir na TDN o tratamento do Protheus (AI0_ENTGOV, redutor no FISA170, pacote). Feito em parte em 22/12/2026 (seção 2.1); falta a página "Ente Governamental".
 4. Confirmar com o fiscal do cliente que a planilha foi validada pelo consultor tributário dele.
 
 ## Fontes

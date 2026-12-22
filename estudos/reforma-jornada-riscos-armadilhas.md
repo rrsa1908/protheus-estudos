@@ -61,6 +61,9 @@ Legenda de **gravidade**: 🔴 para a operação ou gera passivo · 🟠 gera re
 | A22 | Fato gerador do RAD não decidido antes de configurar | 🟠 | Tabela de decisão do manual | Campos `CJ2_STOTNF`/`FKK_VLNOTA` incoerentes | manuais/tributos-rad-ibs-cbs §3 |
 | A23 | Exceções viram centenas de perfis | 🟡 | Perfil genérico + exceções nomeadas | Muitas regras quase iguais | configurador-tributos-reforma §6 |
 | A24 | Alíquota de um ano usada no teste do outro | 🟠 | Declarar o ano em cada exemplo (2026: 0,9%/0,1%; 2027: valores próprios) | Valores do teste não batem | manual RAD §6 |
+| A25 | Modo de compartilhamento decidido depois do cadastro (ex.: CIO exclusiva com F20–F26 compartilhadas, combinação proibida) | 🟠 | Decidir o modo de F20–F26, CIO e SX5 antes de cadastrar em várias filiais | Regra que funciona numa filial e não na outra | configurador-tdn-p12-temas §2.7 |
+| A26 | Redutor de compra governamental na redução genérica (`F28_REDALI`) em vez do mecanismo documentado (`COMPRA_GOV` + `F28_REDADC`) | 🟠 | Seguir o TDN "Compra Governamental" e conferir os campos do XML | Valor certo, mas XML sem os campos de compra governamental | compras-governamentais-ibs-cbs-2027 §2.1 |
+| A27 | Tributo da TES dependendo de tributo do Configurador (ex.: IBS/CBS na base do ISS calculado pela TES) | 🔴 | A dependência só vai da TES para o Configurador; se precisar, levar os dois para o Configurador | Base do ISS/ICMS sem o IBS/CBS | configurador-tdn-p12-temas §2.6 |
 
 ### Fase 3 – Configuração do cálculo
 | ID | Armadilha | Gravidade | Como evitar | Como perceber | Ver |
@@ -82,7 +85,7 @@ Legenda de **gravidade**: 🔴 para a operação ou gera passivo · 🟠 gera re
 | A40 | **`CJ2_STOTNF = 6` com `FKK_VLNOTA = 2` em competência** → tributo duas vezes no título | 🔴 | Conferir os dois campos juntos | Auditoria C10 | manual RAD §8 |
 | A41 | Pagar com competência usando `CJ2_STOTNF = 6` (o certo é 5) | 🟠 | Tabela de decisão do manual | Título do fornecedor com os tributos | manual RAD §3 |
 | A42 | Tipos do RAD fora do `MV_TIPIMP` ou da tabela 05 | 🟠 | Incluir `CBS`/`IBE`/`IBM` (caixa) no parâmetro; `CB-`/`BE-`/`BM-` só precisam existir na tabela 05 (tipos com "-" entram sozinhos) | Tipo não aparece no `FKL_TIPO` | idem (v1.1) |
-| A46 | Regra de Título do RAD sem Participante/Loja | 🔴 | Preencher com o fornecedor do órgão arrecadador | No Pagar, TX sai em nome do fornecedor da nota | manual RAD §8 |
+| A48 | Regra de Título do RAD sem Participante/Loja | 🔴 | Preencher com o fornecedor do órgão arrecadador | No Pagar, TX sai em nome do fornecedor da nota | manual RAD §8 |
 | A43 | Título de RAD esperado no `FINA040`/`FINA050` | 🟡 | RAD só pelo `MATA103`/`MATA461` | Título sem tributo | idem |
 | A44 | Regra financeira alcança quem não tem acordo de RAD | 🔴 | Perfil de participante restrito | Títulos de tributo para cliente sem acordo | idem |
 | A45 | Retenções atuais confundidas com RAD | 🟠 | Retenção (IR, CSRF, INSS, ISS) ≠ RAD | Valor líquido errado (Q12) | o2c-servicos-blueprint |
@@ -120,6 +123,9 @@ Legenda de **gravidade**: 🔴 para a operação ou gera passivo · 🟠 gera re
 | A74 | Cliente misto (TES + Configurador) desliga só um lado | 🔴 | As duas ações | Nota com PIS/COFINS em parte das operações | §6.5 |
 | A75 | Regra de 2027 sem teste | 🔴 | Marco obrigatório R08 antes de dezembro | Checklist de virada | projeto §2 |
 | A76 | Contratos de preço fixo sem tratar o tributo "por fora" | 🟠 | Pergunta A08; revisar o GCT | Faturamento com margem errada | questionário |
+| A77 | Regra de 2027 gravada e esquecida "Em teste", ou aprovada só na Matriz | 🔴 | Aprovar (com as regras encadeadas) e conferir a Central de Diagnóstico em **cada** filial (T09) | IBS/CBS em PENDENTE; nota de 2027 sem CBS/IBS | configurador-tdn-p12-temas §2.1 e §2.3 |
+| A78 | Base da carga automática de 2026 (TB0001, com PIS/COFINS) reaproveitada em 2027 | 🔴 | Base nova de 2027 sem PIS/COFINS (formulas F9) | Base de 2027 igual à de 2026 | configurador-tributos-reforma §4 |
+| A79 | Pacote de desligamento de PIS/COFINS não aplicado (fontes `FISXPIS`/`FISXCOFINS` anteriores a 25/11/2026) | 🔴 | Conferir a data dos fontes no RPO do cliente | `MV_DESPICO` sem efeito | configurador-tributos-reforma §6.5 |
 
 ### Fase 8 – Transição 2029–2033 e sustentação
 | ID | Armadilha | Gravidade | Como evitar | Como perceber | Ver |
@@ -156,7 +162,7 @@ Legenda de **gravidade**: 🔴 para a operação ou gera passivo · 🟠 gera re
 |---|---|---|
 | **A partir de 07/12/2026** | Artefatos obrigatórios nas patches | A10, A11, A12 |
 | **Dez/2026** | Backoffice com o RAD; desligamento de PIS/COFINS na expedição Fiscal | A40–A44, A33 |
-| **Até 31/12/2026** | Regras de 2027 testadas; PIS/COFINS com data final; fórmulas revisadas | A70–A76 |
+| **Até 31/12/2026** | Regras de 2027 testadas; PIS/COFINS com data final; fórmulas revisadas; regras aprovadas e Central de Diagnóstico em OK por filial | A70–A79 |
 | **Mensal em 2026** | Eventos da reforma (dispensa de recolhimento) | A05, A63 |
 | **Mensal (sempre)** | Conferência T05–T08; auditoria C01–C12; boletim de expedições | A81–A83 |
 | **2029 a 2032** | ISS cai e IBS sobe ano a ano | A80 |
@@ -174,3 +180,4 @@ Legenda de **gravidade**: 🔴 para a operação ou gera passivo · 🟠 gera re
 |---|---|---|
 | 1.0 | 2026-12-03 | Criação a partir dos estudos, do manual do RAD, do comunicado de 07/12 e do TDN de PIS/COFINS |
 | 1.1 | 2026-12-03 | A67–A69 e ressalva de serviços na A05, a partir do manual do Monitor de Eventos (TAFA635) |
+| 1.2 | 2026-12-22 | A25–A27 e A77–A79 a partir do índice TDN do Configurador (`configurador-tdn-p12-temas.md`); RAD sem participante renumerado de A46 para A48 (o número estava repetido) |

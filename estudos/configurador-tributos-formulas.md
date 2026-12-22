@@ -51,7 +51,9 @@ Versão 1 · 01/12/2026 · **Documento interno**. Complementa [`configurador-tri
 | `VAL:` | Valor **calculado** de uma regra de tributo | 8 | `VAL:ICMSPD` |
 | `ISE:` / `OUT:` / `DIF:` | Parcela isenta / outros / diferida da escrituração | 11 / 12 / 13 | `ISE:ICMSPD` |
 
-`BAS:`, `ALQ:` e `VAL:` usam o **código da regra de cálculo** (F2B) do tributo de referência. Por isso a regra referenciada precisa existir **antes**.
+`BAS:`, `ALQ:` e `VAL:` usam o **código da regra de cálculo** (F2B) do tributo de referência. Por isso a regra referenciada precisa existir **antes**. **A conferir:** os exemplos do TDN usam o código do **tributo** (`VAL:RENDME`, `VAL:INSS01`). Testar no editor de fórmulas antes de afirmar (`configurador-tdn-p12-temas.md` §5).
+
+**Prefixo `T:` (expedição de abril/2026):** `T:VAL:`, `T:BAS:`, `T:ALQ:`, `T:ISE:`, `T:OUT:`, `T:DIF:` seguidos do **ID TOTVS** do tributo (ex.: `T:VAL:000062` CBS, `T:VAL:000060` IBS, `T:VAL:000063` IS). O sistema traduz o ID para o código local, então a fórmula serve em qualquer cliente. A fórmula de um tributo não pode citar o próprio ID, e dependência circular dá erro.
 
 ### 2.2 Operadores e constantes
 - Operadores: `+`, `-`, `*`, `/` e parênteses `( )`.
@@ -104,7 +106,7 @@ O ambiente local tem **63 operandos**. Catálogo oficial (106 operandos `O:` e `
 Outros campos:
 - `F28_TPALIQ`: `1` percentual ou `2` por unidade de medida (pauta).
 - `F28_REDALI`: % de redução da alíquota.
-- `F28_REDADC`: % de redução adicional, útil para as reduções de alíquota da reforma.
+- `F28_REDADC`: % de **redução adicional**, multiplicativa sobre a redução genérica (`F28_REDALI`). Pelo TDN, é o mecanismo da **compra governamental** e só vale com o dado adicional `COMPRA_GOV` no perfil de operação. Vai para `CJ3_REDADC` na nota (release 2510).
 
 ### Estratégia recomendada para ISS (serviços)
 1. Cadastrar a **Regra de códigos de prestação de serviço**, com código do serviço, tributo ISS, **alíquota padrão** e **alíquotas específicas por município** (UF e código IBGE).
@@ -160,13 +162,13 @@ Cada receita indica a técnica. Valores, alíquotas e enquadramentos **são exem
 |---|---|---|---|---|
 | F1 | **ISS normal** | Origem `01` (ou `10`), desconto `2` conforme o município | `06`: `I:ALQ_SERVICO` | Alíquota por serviço e município na regra de códigos de prestação de serviço |
 | F2 | **ISS com dedução** (construção civil) | `11`: `O:TOTAL_ITEM - O:DEDUCAO_MATERIAIS - O:DEDUCAO_SUBEMPREITADA` | `06`: `I:ALQ_SERVICO` | Dedução conforme a lei do município |
-| F3 | **INSS retido** (cessão de mão de obra) | `11`: `O:TOTAL_ITEM - O:DEDUCAO_INSS` (materiais e equipamentos discriminados) | `04`: `11` | Gera Reinf R-2010/R-2020. Teto: `F2B_VLRMAX` (há exemplo TOTVS "INSS Retido com Teto Mensal") |
+| F3 | **INSS retido** (cessão de mão de obra) | `11`: `O:TOTAL_ITEM - O:DEDUCAO_INSS` (materiais e equipamentos discriminados) | `04`: `11` | Gera Reinf R-2010/R-2020. Teto mensal: o TDN atual usa duas bases (saldo do teto no mês × base do item, a menor) com `I:BASE_INSS_TRIB_MEN`, `I:INSS_TRIB_MEN` e `I:BC_INSS_OUTROS_ITENS` (este da expedição de nov/2026 ou 2610: conferir na 2510). Acumulados vêm dos títulos do Financeiro |
 | F4 | **IRRF retido** (PJ prestadora) | Origem `03` ou `01` | `04`: alíquota do enquadramento (ex.: 1,5) | Mínimo de retenção: `F2B_VLRMIN` + `F2B_ACMIN` |
 | F5 | **PIS / COFINS / CSLL retidos** | Mesma base do F4 | `04`: uma regra por contribuição (ex.: 0,65 / 3 / 1) | Mínimo conjunto: validar como tratar (momento da retenção: `MV_BX10925`) |
 | F6 | **PIS/COFINS próprios** (receita de serviço) | `01`/`10`, com exclusões conforme o regime | `04`: alíquota do regime | Exclusões da base (ex.: ISS) dependem da tese adotada pela empresa: validar |
-| F7 | **IRPF** (autônomo, tabela progressiva) | Origem `01` | `06`: `I:ALIQ_TAB_PROGRESSIVA` | `F2B_DEDPRO` (dedução da tabela) e `F2B_DEDDEP` (dependentes). Há exemplo TOTVS com desconto simplificado |
-| F8 | **CBS e IBS** (2026, informativos) | `11`: `( O:VAL_MERCADORIA + O:FRETE + O:SEGURO + O:DESPESAS ) - ( O:DESCONTO + VAL:<PIS> + VAL:<COFINS> + VAL:<ISS ou ICMS> )` | `04`: CBS `0,9` · IBS `0,1` | Os `VAL:` usam o **código da regra de cálculo** de PIS, COFINS e ISS/ICMS do cliente, que precisam existir antes. Exemplo oficial é de mercadoria (com ICMS); **para serviço, a página TOTVS de ISS + IBS/CBS ainda está em construção** |
-| F9 | **CBS/IBS a partir de 2027** | Revisar a base (PIS/COFINS deixam de existir) | `04`: novas alíquotas por vigência | Nova regra com `F2B_VIGINI = 01/01/2027`; escrituração com `CJ2_STOTNF = 6` (compõe total e duplicata) |
+| F7 | **IRPF** (autônomo, tabela progressiva) | Origem `01`, ou o modelo 2026 do TDN: base simplificada `(VAL:<rendimento> + I:REND_TRIB_MEN + I:REND_TRIB_OUTROS_ITENS) - I:DED_SIMPL` e base normal (menos INSS e dependentes), com base auxiliar pela **menor** | `06`: `I:ALIQ_TAB_PROGRESSIVA` | `F2B_DEDPRO` e `F2B_DEDDEP`. Modelo 2026: expedição de fev/2026, tributo de rendimento com ID 000077, regra financeira obrigatória; não misturar modelos no mesmo mês |
+| F8 | **CBS e IBS** (2026, informativos; **não usar em 2027**, ver F9) | `11`: `( O:VAL_MERCADORIA + O:FRETE + O:SEGURO + O:DESPESAS ) - ( O:DESCONTO + VAL:<PIS> + VAL:<COFINS> + VAL:<ISS ou ICMS> )` | `04`: CBS `0,9` · IBS `0,1` | Os `VAL:` usam o **código da regra de cálculo** de PIS, COFINS e ISS/ICMS do cliente, que precisam existir antes. Exemplo oficial é de mercadoria (com ICMS). Para serviço, o TDN agora traz a base com `O:VAL_ISS_TRIBUTADO` (F9) |
+| F9 | **CBS/IBS a partir de 2027** | Base do TDN "atualizada para 2027": `( O:VAL_MERCADORIA + O:FRETE + O:SEGURO + O:DESPESAS + O:VAL_II + T:VAL:000063 ) - ( O:DESCONTO + O:VAL_ICM_TRIBUTADO + O:VAL_DIFAL + O:VAL_FECP + O:VAL_FCPDIF + O:VAL_ISS_TRIBUTADO )`, sem PIS/COFINS. Validar com o fiscal | `04`: novas alíquotas por vigência | Nova regra com `F2B_VIGINI = 01/01/2027`; escrituração com `CJ2_STOTNF = 6` (compõe total e duplicata) |
 | F10 | **Redução de alíquota da reforma** (cClassTrib com % de redução) | Mesma base do F8 | `04` com `F28_REDALI`/`F28_REDADC`, ou perfil específico | A redução vem da classificação tributária (`CKB_PREDCB`/`CKB_PREDIB`): um perfil de produto por grupo de redução |
 | F11 | **Base zero** (isento/não tributado) | `O:ZERO` | `O:ZERO` | Para escriturar como isento/outros sem cálculo (operando oficial "ZERO") |
 
@@ -196,7 +198,7 @@ Cada receita indica a técnica. Valores, alíquotas e enquadramentos **são exem
 1. **Planilha de memória de cálculo**, feita pelo fiscal: uma linha por cenário, com valores de entrada e o resultado esperado de base, alíquota e valor de cada tributo.
 2. Regra em **"Em teste"** (`F2B_STATUS = 1`) na homologação.
 3. Simular no **pedido de venda** (`MATA410`, aba de impostos) antes de gerar a nota. O cálculo do Configurador aparece já no pedido.
-4. Emitir a nota e conferir no relatório **"Listagem de Conferência de Tributos"** (`FISSV022`).
+4. Emitir a nota e conferir no relatório **"Listagem de Conferência de Tributos"** (`FISSV022`) ou, pelo TDN, no `FISS173` e no `FISR160`.
 5. Bateu com a planilha em todos os cenários (incluindo arredondamento, mínimo e máximo)? Mudar para **"Aprovada"**.
 6. Rodar o `auditar_configurador.sql` (Seção 9) antes de levar para produção.
 

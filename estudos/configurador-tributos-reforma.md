@@ -3,7 +3,8 @@
 Estudo de 01/12/2026. Fontes:
 - dicionário, menus e parâmetros do Protheus local 12.1.2510;
 - TDN: [Central de Conteúdo – Reforma Tributária e Configurador de Tributos](https://tdn.totvs.com/pages/viewpage.action?pageId=945408020) e [Como configurar o RAD do CBS/IBS para vendas](https://tdn.totvs.com/pages/viewpage.action?pageId=1150749422);
-- Central de Atendimento TOTVS: [Como configurar o cálculo do CBS/IBS no Configurador de Tributos](https://centraldeatendimento.totvs.com/hc/pt-br/articles/56857315409299) (23/11/2026).
+- Central de Atendimento TOTVS: [Como configurar o cálculo do CBS/IBS no Configurador de Tributos](https://centraldeatendimento.totvs.com/hc/pt-br/articles/56857315409299) (23/11/2026);
+- **atualização de 22/12/2026:** índice TDN [CFGTRIB - Configurador de Tributos - P12](https://tdn.totvs.com/display/public/PROT/CFGTRIB+-+Configurador+de+Tributos+-+P12) (29 temas). Resumo de cada tema e pendências da leitura em [`configurador-tdn-p12-temas.md`](configurador-tdn-p12-temas.md).
 
 > **Aviso:** regra tributária muda com frequência (leis complementares, notas técnicas, expedições contínuas). Este estudo descreve **como a ferramenta funciona** e as **boas práticas de implantação**. Alíquotas, bases e classificações de cada operação devem ser validadas pelo fiscal ou contador do cliente e conferidas na legislação e na TDN vigentes.
 
@@ -11,11 +12,11 @@ Estudo de 01/12/2026. Fontes:
 
 ## 1. O que é o Configurador de Tributos
 
-É a rotina (`FISA170`, nos menus de Fiscal, Financeiro, GFE e TMS) que permite **cadastrar o cálculo de qualquer tributo por regras**, sem depender de campos fixos da TES ou de customização. Em vez de "a TES calcula ICMS assim", define-se:
+É a rotina (`FISA170`; no Livros Fiscais: SIGAFIS > Atualizações > Facilitadores > Configurador de Tributos; também nos menus de Financeiro, GFE e TMS) que permite **cadastrar o cálculo de qualquer tributo por regras**, sem depender de campos fixos da TES ou de customização. Em vez de "a TES calcula ICMS assim", define-se:
 
 > **Para estes produtos + nestas operações + com estes participantes + entre estas UFs → base X, alíquota Y, escrituração Z, título W.**
 
-Segundo a TOTVS, ele **será a rotina oficial** para os tributos da reforma (CBS, IBS e Imposto Seletivo) e para as mudanças de legislação daqui em diante.
+Segundo a TOTVS, ele **será a rotina oficial** para os tributos da reforma (CBS, IBS e Imposto Seletivo) e para as mudanças de legislação daqui em diante. Os tributos da reforma **só** são calculados por ele. A migração total do cálculo da TES para o Configurador está prevista para a **12.1.2610**. Até lá o cálculo pela TES continua disponível, inclusive em 2027 (TDN "Campos que Permanecem no TES").
 
 ## 2. Como ele é montado: a "árvore" de uma regra
 
@@ -59,18 +60,21 @@ Segundo a TOTVS, ele **será a rotina oficial** para os tributos da reforma (CBS
 | `F28` | **Regra de alíquota** |
 | `F29` / `F2A` | Unidade de Referência Fiscal (URF) e valores |
 | `F2B` | **Regra tributária** = regra de cálculo de documentos fiscais (amarra tudo; tem vigência) |
-| `CIN` / `CIT` | Cabeçalho das regras e tributo × regra |
+| `CIN` | **Cadastro de fórmulas** (operandos e regras usados nas fórmulas) |
+| `CIT` / `CIX` / `CIY` | Tributo × regra · cabeçalho do ISS (código de serviço) · alíquota do ISS por município (ver pendência em `configurador-tdn-p12-temas.md` §5) |
 | `CJ0` / `CJ1` | CST (cabeçalho e itens) |
 | `CJ2` / `CJ3` | **Regra de escrituração** (livro, CST, composição do total da NF) |
 | `CJ4`–`CJ7` | Guia de recolhimento e código de receita |
 | `CJ9` / `CJA` | Regras de ajuste de lançamento (apuração) |
 | `F2D` / `FKQ` | Tributos calculados nos documentos |
 | `F2G`–`F2N` | Apuração dos tributos genéricos e títulos da apuração |
-| `CKB` | **Classificação tributária IBS/CBS** (cClassTrib): CST, CCT, % de redução de CBS e IBS |
-| `CJN` | Crédito presumido de IBS/CBS |
-| `F2C` | Tributos de/para (legado × configurador) |
+| `CKB` | **Classificação tributária IBS/CBS** (cClassTrib): CST, CCT, % de redução de CBS e IBS. Importada de CSV |
+| `CJN` / `CK5` | Crédito presumido de IBS/CBS: tabela de códigos e dado adicional `CCREDPRES` na regra de cálculo |
+| `CK2`–`CK5` | Dados adicionais (marcadores, release 2510): cadastro, escrituração, perfil de operação (ex.: `COMPRA_GOV`), regra de cálculo |
+| `CI6` / `CI7` | Política do tributo para nota vinculada (aba "Pol. Tributo" do perfil de operação) |
+| `F2C` | Tributos de/para (legado × configurador) e catálogo de IDs TOTVS |
 
-**Variáveis da fórmula de base** (exemplo oficial): `O:VAL_MERCADORIA`, `O:FRETE`, `O:SEGURO`, `O:DESPESAS`, `O:DESCONTO` (valores da operação) e `VAL:<id>` (valor já calculado de outro tributo, ex.: `VAL:I00001` ICMS, `VAL:P00002` PIS, `VAL:C00001` COFINS).
+**Variáveis da fórmula de base** (exemplo oficial): `O:VAL_MERCADORIA`, `O:FRETE`, `O:SEGURO`, `O:DESPESAS`, `O:DESCONTO` (valores da operação), `VAL:<código>` (valor já calculado de outro tributo, ex.: `VAL:I00001` ICMS) e `T:VAL:<ID TOTVS>` (o mesmo, pelo ID universal: `T:VAL:000062` CBS, `T:VAL:000060` IBS, `T:VAL:000063` IS; expedição de abril/2026). O `T:` deixa a fórmula igual em todos os clientes, porque não depende do código local do tributo.
 
 ## 3. A reforma tributária em uma página
 
@@ -94,7 +98,9 @@ Segundo a TOTVS, ele **será a rotina oficial** para os tributos da reforma (CBS
 
 ## 4. Configuração do CBS/IBS: o caminho oficial
 
-Passo a passo baseado no artigo da TOTVS (23/11/2026). Os valores são **exemplo** e precisam ser validados pelo fiscal.
+Passo a passo baseado no artigo da TOTVS (23/11/2026), revisto com o TDN em 22/12/2026. Os valores são **exemplo** e precisam ser validados pelo fiscal.
+
+**Atalho de 2026:** Regra de Cálculo – Documentos Fiscais > Outras Ações > **Carga Regras de Cálculo CBS/IBS** cria, na filial logada, TPP001, TB0001, TA0001 (0,9%), TA0002 (0,1%), TR0001 (CBSFED) e TR0002 (IBSEST), com vigência 2026 e status Em teste. Os prefixos TPP, TB, TA e TR ficam reservados. A base da carga subtrai PIS e COFINS: **não copiar para 2027**.
 
 1. **Tributos (`F2E`):** CBSFED (CBS Federal, ID 000062), IBSEST (IBS Estadual, ID 000060) e, quando aplicável, IBS Municipal.
 2. **Perfis:**
@@ -103,18 +109,18 @@ Passo a passo baseado no artigo da TOTVS (23/11/2026). Os valores são **exemplo
    - Participante: TODOS os clientes e fornecedores (loja `ZZ` ou o tamanho da loja do ambiente).
    - Origem/destino: perfil padrão **000002 – Todas as UFs**.
 3. **Ordem importa:** configurar **antes** os tributos que entram na base do CBS/IBS (no exemplo, ICMS, PIS e COFINS pelo próprio Configurador). A base do CBS/IBS referencia o valor calculado deles.
-4. **Base de cálculo (`F27`):** tipo **11 – Fórmula manual**. Exemplo oficial:
-   `( O:VAL_MERCADORIA + O:FRETE + O:SEGURO + O:DESPESAS ) - ( O:DESCONTO + VAL:P00002 + VAL:C00001 + VAL:I00001 )`.
-   Na nota de R$ 1.000 com ICMS 120, PIS 14,52 e COFINS 66,88, a base fica em R$ 798,60.
-   **Para serviços:** a base envolve o **ISS** em vez do ICMS. A fórmula deve ser validada com o fiscal.
+4. **Base de cálculo (`F27`):** tipo **11 – Fórmula manual**.
+   - **2026** (exemplo oficial do artigo): `( O:VAL_MERCADORIA + O:FRETE + O:SEGURO + O:DESPESAS ) - ( O:DESCONTO + VAL:P00002 + VAL:C00001 + VAL:I00001 )`. Na nota de R$ 1.000 com ICMS 120, PIS 14,52 e COFINS 66,88, a base fica em R$ 798,60.
+   - **2027 em diante** (TDN, base "atualizada para 2027"): `( O:VAL_MERCADORIA + O:FRETE + O:SEGURO + O:DESPESAS + O:VAL_II + T:VAL:000063 ) - ( O:DESCONTO + O:VAL_ICM_TRIBUTADO + O:VAL_DIFAL + O:VAL_FECP + O:VAL_FCPDIF + O:VAL_ISS_TRIBUTADO )`. **Sem PIS/COFINS** (extintos em 01/01/2027), com o IS. Os operandos `O:VAL_*_TRIBUTADO` trazem o valor calculado pela TES ou pelo Configurador.
+   - **Para serviços:** o termo que importa é o `O:VAL_ISS_TRIBUTADO`. A fórmula final é do fiscal do cliente (memória de cálculo, controle T04).
 5. **Alíquota (`F28`):** tipo **04 – Informada manualmente** (em 2026: CBS 0,9% e IBS 0,1%).
 6. **Escrituração (`CJ2`):** importar a tabela **cClassTrib IBS/CBS** (vai para a `CKB`) e definir CST/cClassTrib.
    - Em 2026 os valores são informativos.
    - **A partir de 01/01/2027**, para o título nascer com o mesmo total da NF, usar `CJ2_STOTNF = 6` (soma CBS/IBS no total e na duplicata).
    - Exceção no RAD: no Contas a Pagar com fato gerador competência, usar `5` (soma só no total da nota). Ver `manuais/tributos-rad-ibs-cbs.md`.
-7. **Regra de cálculo (`F2B`):** uma para CBSFED e uma para IBSEST, amarrando tributo, perfis, base, alíquota e escrituração, **com vigência**.
+7. **Regra de cálculo (`F2B`):** uma para CBSFED e uma para IBSEST, amarrando tributo, perfis, base, alíquota e escrituração, **com vigência**. Na 2510 a regra nasce "1 – Em teste" e só calcula nas notas depois de **"2 – Aprovada"** (aprovada não volta para teste; regras encadeadas são aprovadas juntas).
 8. **Regra financeira (opcional, `F2B_RFIN`):** necessária para gerar títulos do tributo, por exemplo no **RAD**.
-9. **Conferir** no pedido de venda e na nota; relatório "Listagem de Conferência de Tributos" (`FISSV022`).
+9. **Conferir:** Central de Diagnóstico (Shift+F6) com IBS e CBS em OK **na filial**; pedido de venda e nota; relatórios "Listagem de Conferência de Tributos" (`FISSV022`, citado no artigo) e, pelo TDN, `FISS173` (tributos por documento) e `FISR160` (conferência da escrituração).
 10. **Transmissão:** configurar os campos IBS/CBS nos documentos eletrônicos e no TSS.
 
 ### RAD – Recolhimento pelo Adquirente (vendas)
@@ -141,24 +147,27 @@ Passo a passo baseado no artigo da TOTVS (23/11/2026). Os valores são **exemplo
 ## 6. Boas práticas de implantação junto à reforma
 
 ### 6.1 Estratégia
-1. **Uma fonte de cálculo por tributo.** Tributo calculado pelo Configurador não deve ser calculado também pela TES ou por customização. O `F2C` (de/para) ajuda na transição.
+1. **Uma fonte de cálculo por tributo.** Tributo calculado pelo Configurador não deve ser calculado também pela TES ou por customização (se estiver nos dois, o Configurador sobrescreve). O `F2C` (de/para) ajuda na transição. **Direção da dependência:** tributo da TES não pode depender de tributo do Configurador (IBS/CBS não entram na base de ICMS/ISS calculados pela TES). O contrário pode: o Configurador consome valores da TES (`O:BASE_ISS`, `O:VAL_ISS`, `O:VAL_ISS_TRIBUTADO`).
 2. **Comece pelo genérico e trate as exceções.** Perfis "TODOS" para a regra geral, mais perfis específicos para as exceções (reduções, isenções, regimes específicos). É mais fácil de manter do que centenas de perfis.
 3. **Respeite a ordem de dependência.** Tributo que entra na base de outro é configurado e testado primeiro.
 4. **Use vigência, não edição.** Para mudanças legais (2026 → 2027 → 2029…), criar **nova regra com data inicial**, em vez de alterar a regra vigente. Preserva o histórico e permite reprocessar períodos antigos.
 5. **Nomenclatura padronizada** para perfis e regras (ex.: `CBS-GERAL-2026`, `IBS-RED60-SAUDE`). Em auditoria, o nome precisa explicar a regra.
-6. **cClassTrib em cada produto e operação.** É a classificação que define redução, crédito presumido e CST na reforma. Importar a tabela oficial e revisar o cadastro de produtos e serviços **antes** de emitir.
+6. **cClassTrib em cada produto e operação.** É a classificação que define redução, crédito presumido e CST na reforma. Importar a tabela oficial (CSV para a `CKB`) e revisar o cadastro de produtos e serviços **antes** de emitir. Na escrituração, `CJ2_CSTCCT` preenchido bloqueia o CST legado: não dá para usar as duas formas na mesma regra.
+7. **Compartilhamento decidido antes do cadastro.** F20 a F26 no mesmo modo; CIO exclusiva com perfis compartilhados é proibido (`configurador-tdn-p12-temas.md` §2.7).
+8. **Perfis por filtro.** O Otimizador de Perfis mantém o perfil sozinho (ex.: `B1_TIPO = SV`). Exige cadastro de cliente em MVC.
 
 ### 6.2 Controles
 | # | Controle | Como |
 |---|---|---|
-| T01 | Só o fiscal altera regras e perfis | Acesso ao `FISA170` restrito por grupo; demais usuários só consultam |
+| T01 | Só o fiscal altera regras e perfis | Acesso ao `FISA170` restrito por grupo; demais usuários só consultam. O privilégio precisa incluir as rotinas internas usadas (FISA168, FISA160B…) |
 | T02 | Rastro de alterações | Audit Trail ligado em `F2B`, `F27`, `F28`, `F2E`, perfis (`F20`–`F26`) e `CJ2` |
-| T03 | Mudança testada antes da vigência | Toda regra nova passa pela homologação com a matriz de cenários (6.3) |
+| T03 | Mudança testada antes da vigência | Toda regra nova passa pela homologação com a matriz de cenários (6.3). Na 2510: regra "Em teste" + Simulador (Operação ou Comparativo) e só depois "Aprovada" |
 | T04 | Memória de cálculo aprovada | Para cada regra, a memória de cálculo é assinada pelo fiscal ou contador |
 | T05 | Conferência mensal | Relatório de conferência (`FISSV022`) × apuração × contabilidade × TAF (`C35`) |
 | T06 | Produtos sem cClassTrib | Consulta mensal de produtos e serviços ativos sem classificação |
 | T07 | Notas sem CBS/IBS onde deveria haver | Conferência por CFOP e espécie no período |
 | T08 | Eventos da reforma enviados no prazo | Monitor de Eventos sem pendências (condição para a dispensa de 2026) |
+| T09 | Configuração mínima por filial | Central de Diagnóstico com IBS e CBS em OK em **cada** filial (regra existe, aprovada, escrituração com cClassTrib) |
 
 ### 6.3 Matriz mínima de cenários de teste (empresa de serviços)
 | # | Cenário | Conferir |
@@ -169,7 +178,7 @@ Passo a passo baseado no artigo da TOTVS (23/11/2026). Os valores são **exemplo
 | R04 | Serviço com retenções federais (IR, CSRF, INSS) | Retenções atuais convivendo com CBS/IBS no título |
 | R05 | Cliente optante do Simples | Tratamento definido pelo fiscal |
 | R06 | Serviço tomado (entrada) | Crédito de CBS/IBS na entrada |
-| R07 | Cancelamento e devolução | Estorno do CBS/IBS calculado |
+| R07 | Cancelamento e devolução | Estorno do CBS/IBS calculado. A devolução usa a versão da regra da **data da nota original** (devolução em 2027 de nota de 2026 segue a regra de 2026) |
 | R08 | Virada 2026 → 2027 | Nova regra com vigência 01/01/2027; `CJ2_STOTNF = 6`; NF e título com o mesmo total |
 | R09 | RAD (quando houver acordo) | Títulos `CB-`/`BE-`/`BM-` e baixa líquida |
 | R10 | Integração TAF e eventos | TSI grava `C35`; evento da reforma gerado e aceito no ambiente de testes |
@@ -181,7 +190,7 @@ Passo a passo baseado no artigo da TOTVS (23/11/2026). Os valores são **exemplo
 - **Retenções atuais** (ISS retido, IR, CSRF, INSS) seguem até sua extinção. Não confundir retenção com RAD.
 
 ### 6.5 Desligamento automático de PIS/COFINS em 01/01/2027
-Fonte: TDN "CFGTRIB – Desligamento Automático de PIS/COFINS" (pageId 1103673321, lido em 03/12/2026). A página informa publicação até 30/11/2026 pela expedição contínua do Fiscal; antes disso, o pacote podia ser pedido por ticket.
+Fonte: TDN "CFGTRIB – Desligamento Automático de PIS/COFINS" (pageId 1103673321, lido em 03/12/2026 e de novo em 22/12/2026). Na leitura de 22/12 a página diz: fontes `FISXPIS` e `FISXCOFINS` com data posterior a 25/11/2026; pacote de fonte e dicionário pela expedição contínua do Fiscal **até 15/12/2026**; funcionalidade **em teste com clientes piloto**. Conferir a data dos fontes no RPO de cada cliente antes de contar com a trava.
 
 **Para que serve:** impedir que o Protheus calcule e grave PIS e COFINS em documentos (entrada e saída) com data a partir de 01/01/2027, quando os dois são extintos. Evita passivo, inconsistência na EFD-Contribuições e a revisão manual de TES e fornecedores. Também mantém neutros o custo do estoque e as fórmulas de outros tributos que dependem de PIS/COFINS.
 
@@ -189,7 +198,7 @@ Fonte: TDN "CFGTRIB – Desligamento Automático de PIS/COFINS" (pageId 11036733
 
 | Quem calcula | Como desliga | Efeito |
 |---|---|---|
-| **TES (legado)** | Parâmetro **`MV_DESPICO`** (caractere) com a data de corte, ex. `01/01/2027` | Base, alíquota e valor gravados com **zero**, mesmo com a TES configurada para calcular. **Nenhum título de retenção de PIS/COFINS** no SE2. Para voltar ao legado, esvaziar o parâmetro |
+| **TES (legado)** | Parâmetro **`MV_DESPICO`** (caractere) com a data de corte, ex. `01/01/2027` | Base, alíquota e valor gravados com **zero**, mesmo com a TES configurada para calcular. **Nenhum título de retenção de PIS/COFINS** no SE2. O TDN continua ambíguo sobre o parâmetro vazio (a mesma página diz que `" "` liga e desliga a trava): **não esvaziar** sem confirmar com a TOTVS |
 | **Configurador de Tributos** | `MV_DESPICO` **não** vale. Usa o **`F2B_VIGFIM`** (data final de vigência) de cada regra de cálculo | A regra deixa de calcular depois da data final |
 
 **Facilitador "Altera Regra em Lote":** em Regra de Cálculo – Documentos Fiscais > Outras Ações > Altera Regra em Lote.
