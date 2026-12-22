@@ -7,6 +7,12 @@ Responda sempre em português e chame o usuário de Robson.
 - Não altere `.ini`, RPO, dicionário (SX) nem dados sem pedido explícito do Robson. Antes de editar um `.ini`, faça backup (`arquivo.bak_AAAAMMDD_motivo`).
 - Compilar no RPO, aplicar patch ou reiniciar o AppServer: só depois de confirmar com o Robson.
 - Consultas ao banco são **somente leitura**, salvo pedido explícito.
+- **Abrir qualquer ambiente Protheus (webapp, local ou cloud): programa inicial sempre `SIGAMDI`.** Nunca digitar `FISA170` nem outra rotina na tela de Parâmetros Iniciais (dá o erro "must be declared as main or user"). Depois de logado, abrir a rotina pelo menu ou pela busca. Confira o ambiente no servidor (ex.: `CD2TEZ_DEV`, `CD2TEZ_HOM`; sem `_BOA`). A senha o Robson digita.
+
+## Duas máquinas
+- O Robson trabalha em dois notebooks na mesma rede, com os clientes divididos entre eles. Guia: `C:\TOTVS\estudos\notebook2-instalacao.md`.
+- **Regras gerais (todas as máquinas e clientes): `C:\TOTVS\estudos\regras-de-trabalho.md`. Ler no início do trabalho.**
+- Se não existir `C:\TOTVS\Erp`, esta máquina é o **notebook 2**: não há Protheus local (não rodar `sqlcmd` nem procurar o AppServer); o trabalho é só nos ambientes cloud dos clientes desta máquina. A seção "Ambiente" abaixo vale só para o notebook 1.
 
 ## Ambiente
 - AppServer: `C:\TOTVS\Erp\Protheus\appserver\appserver.exe`, executado com `-console` (o serviço `.TOTVS_PROTHEUS` fica parado). Versão 24.3.1.9, build 7.00.240223P-20260715. Release 12.1.2510.
@@ -36,6 +42,7 @@ Responda sempre em português e chame o usuário de Robson.
 - **Importação de dados** (implantação e revitalização): `C:\TOTVS\estudos\plano-importacao-dados.md`. Ferramentas em `C:\TOTVS\tools\migracao\` (só leitura): `gerar_layout.ps1` (ficha + modelos a partir do SX3 de qualquer base, com a coluna de integrações), `validar_carga.sql` (V01–V15) e `simular_obrigacoes.sql` (S01–S10). Skill `implantacao-dados`. Arquivos de carga: `;`, ANSI sem BOM, CR+LF, ≤1022 caracteres, datas AAAAMMDD.
 - **Obrigações fiscais na implantação**: `C:\TOTVS\estudos\obrigacoes-fiscais-implantacao.md`. Mapa para serviços, caminho de cada obrigação, simulação em 3 níveis, testes F01–F10, controles e checklist de virada.
 - **Fórmulas do Configurador** (base, alíquota, cálculo): `C:\TOTVS\estudos\configurador-tributos-formulas.md`. Gramática (O: operando, I: índice, B: base, A: alíquota, BAS:/ALQ:/VAL: de outra regra), códigos de origem recomendados (base 01,02,03,08,09,10,11; alíquota 04,05,06), ISS por `I:ALQ_SERVICO`, receitas para serviços, ordem de dependência. Auditoria: `tools\diagnostico\auditar_configurador.sql` (C01–C12).
+- **RAD (Recolhimento pelo Adquirente)**: manual `C:\TOTVS\estudos\manuais\tributos-rad-ibs-cbs.md` (v1.1, TDN lido direto em 21/12/2026). Notas por cliente: `rad-recolhimento-adquirente.md` na pasta de cada cliente (TRACKER, Care Plus, PLUSLINK, Sulclean). O TDN recusa leitura automática: abrir no Chrome.
 - Configurador de Tributos (FISA170) e reforma tributária: `C:\TOTVS\estudos\configurador-tributos-reforma.md`. Estrutura (F2E tributo, F20–F26 perfis, F27 base, F28 alíquota, F2B regra, CJ2 escrituração, CKB cClassTrib), CBS/IBS passo a passo, RAD, cronograma 2026–2033, boas práticas e controles. Local: `MV_RTC55 = 01/01/2026` (reforma ativa), CBS/IBS ainda não cadastrados.
 - TAF (obrigações acessórias): `C:\TOTVS\estudos\taf-como-funciona.md`. Integração ERP→TAF (TSI pelo `S_T_A_M_P_`, Smart Schedule sem volta, Extrator), status e ciclo de vida dos eventos, períodos do Reinf, Reinf para serviços, Monitor de Eventos da reforma. Local: TAF nunca usado; ambientes de transmissão = 2 (testes): nunca mudar para 1.
 - **O2C de serviços** (estudo interno para implantações em clientes): `C:\TOTVS\estudos\o2c-servicos-blueprint.md`. Diagnóstico de base em `C:\TOTVS\tools\diagnostico\o2c_servicos.sql` (Q01–Q14, só leitura, `-f 65001 -v SUF= FIL= DATA=`). Skill `implantacao-o2c-servicos`.
