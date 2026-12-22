@@ -8,7 +8,7 @@ Atualizado em 22/12/2026.
 
 | O que | Notebook 1 (atual) | Notebook 2 |
 |---|---|---|
-| Protheus local (AppServer, DBAccess, banco `TOTVS`) | Sim | Não |
+| Protheus local (AppServer, DBAccess, banco `TOTVS`) | Sim | Não usado. Há um Protheus 12.1.2210/2310 antigo instalado, sem `C:\TOTVS\Erp`. |
 | Estudos, ferramentas, skills, método, `CLAUDE.md` | Sim (git) | Sim (git, `git pull`) |
 | Regras gerais | `estudos/regras-de-trabalho.md` | O mesmo arquivo, pelo git |
 | Clientes | Os que ficarem aqui | Os que forem para lá |

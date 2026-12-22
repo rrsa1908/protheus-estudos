@@ -14,7 +14,8 @@ Script: `C:\TOTVS\tools\cloud\conectar_cloud.ps1` · perfis em `C:\TOTVS\cloud\p
 3. Credenciais: só o Robson grava, com `-Acao Credencial` no terminal dele. **Nunca pedir, ler, decifrar, exibir ou repassar senha.** Nunca rodar a ação Credencial por ele.
 4. Respeitar `regras.permiteEscrita`, `permiteCompilar` e `permiteAplicarPatch` do perfil. Qualquer alteração, compilação, patch ou reinício só com a confirmação do Robson e a aprovação do responsável do cliente (`contatoAprovacao`).
 5. Banco: somente leitura, com o sufixo do perfil (`empresa.sufixoTabelas`). Ferramentas de `C:\TOTVS\tools` com `-v SUF=<sufixo> FIL=<filial>`.
-6. TDS: usar `-Acao TDS` e orientar o cadastro pela tela *Add Server*; não editar o `servers.json`.
+6. **Abrir o webapp: programa inicial sempre `SIGAMDI`** (nunca `FISA170` ou outra rotina; dá o erro "must be declared as main or user"). Conferir o ambiente no servidor (sem `_BOA`). Depois do login do Robson, abrir a rotina pelo menu ou pela busca.
+7. TDS: usar `-Acao TDS` e orientar o cadastro pela tela *Add Server*; não editar o `servers.json`.
 
 ## Cuidados
 - Produção: somente leitura salvo autorização formal; conferir o checklist da Seção 6 do guia.

@@ -81,7 +81,8 @@ Legenda de **gravidade**: 🔴 para a operação ou gera passivo · 🟠 gera re
 |---|---|---|---|---|---|
 | A40 | **`CJ2_STOTNF = 6` com `FKK_VLNOTA = 2` em competência** → tributo duas vezes no título | 🔴 | Conferir os dois campos juntos | Auditoria C10 | manual RAD §8 |
 | A41 | Pagar com competência usando `CJ2_STOTNF = 6` (o certo é 5) | 🟠 | Tabela de decisão do manual | Título do fornecedor com os tributos | manual RAD §3 |
-| A42 | Tipos do RAD fora do `MV_TIPIMP` | 🟠 | Incluir `CB-`/`BE-`/`BM-` ou `CBS`/`IBE`/`IBM` | Tipo não aparece no `FKL_TIPO` | idem |
+| A42 | Tipos do RAD fora do `MV_TIPIMP` ou da tabela 05 | 🟠 | Incluir `CBS`/`IBE`/`IBM` (caixa) no parâmetro; `CB-`/`BE-`/`BM-` só precisam existir na tabela 05 (tipos com "-" entram sozinhos) | Tipo não aparece no `FKL_TIPO` | idem (v1.1) |
+| A46 | Regra de Título do RAD sem Participante/Loja | 🔴 | Preencher com o fornecedor do órgão arrecadador | No Pagar, TX sai em nome do fornecedor da nota | manual RAD §8 |
 | A43 | Título de RAD esperado no `FINA040`/`FINA050` | 🟡 | RAD só pelo `MATA103`/`MATA461` | Título sem tributo | idem |
 | A44 | Regra financeira alcança quem não tem acordo de RAD | 🔴 | Perfil de participante restrito | Títulos de tributo para cliente sem acordo | idem |
 | A45 | Retenções atuais confundidas com RAD | 🟠 | Retenção (IR, CSRF, INSS, ISS) ≠ RAD | Valor líquido errado (Q12) | o2c-servicos-blueprint |

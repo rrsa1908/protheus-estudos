@@ -55,7 +55,7 @@ Confirmar cada item no contrato e no portal do provedor.
    C:\TOTVS\tools\cloud\conectar_cloud.ps1 -Perfil cliente-x-homolog -Acao Testar
    ```
    O teste confere DNS, portas, SmartClient HTML, REST e banco (só leitura, com conferência do sufixo pelo `SX2`) e grava log em `C:\TOTVS\cloud\logs\` (sem senha).
-5. **Abrir o Protheus:** `-Acao Abrir`.
+5. **Abrir o Protheus:** `-Acao Abrir`. Na tela de Parâmetros Iniciais, o programa inicial é **sempre `SIGAMDI`** (não digitar `FISA170` nem outra rotina: dá o erro "must be declared as main or user"). Conferir o ambiente no servidor, sem `_BOA`. A rotina se abre depois, pelo menu ou pela busca.
 6. **Cadastrar no VS Code:** `-Acao TDS` mostra os dados para a tela *Add Server*. O usuário e a senha você digita na janela do TDS.
 7. **Listar os ambientes:** `-Acao Listar` mostra todos os perfis e se as senhas já foram gravadas.
 

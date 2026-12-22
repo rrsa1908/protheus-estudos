@@ -71,7 +71,7 @@ Regras:
 - [ ] Login sem alerta de artefato desatualizado.
 - [ ] Central de Diagnóstico (Shift+F6, ⋮ Atualizar): Expedição Contínua, Binários e LIB **Atualizado**.
 - [ ] Livros Fiscais → Facilitadores → **Configurador de Tributos abre** (sem tela cinza).
-- [ ] `FISA170` abre pelo programa inicial.
+- [ ] `FISA170` abre pelo menu ou pela busca (programa inicial sempre `SIGAMDI`; `FISA170` como programa inicial dá erro "must be declared as main or user").
 - [ ] `MV_TIPIMP` aceita os tipos do RAD; tabela `CKB990` criada ao abrir a importação da cClassTrib.
 - [ ] `error.log` sem erros novos; RPO com tamanho menor.
 - [ ] Compilação de teste pelo TDS entra no RPO.

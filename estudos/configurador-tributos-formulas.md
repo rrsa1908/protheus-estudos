@@ -61,19 +61,19 @@ Versão 1 · 01/12/2026 · **Documento interno**. Complementa [`configurador-tri
 ### 2.3 Operandos mais usados (`O:`)
 | Grupo | Operandos |
 |---|---|
-| Valores do item | `O:VAL_MERCADORIA`, `O:TOTAL_ITEM`, `O:VAL_CONTABIL`, `O:VAL_DUPLICATA`, `O:QUANTIDADE`, `O:VAL_MANUAL`, `O:ZERO` |
+| Valores do item | `O:VAL_MERCADORIA`, `O:TOTAL_ITEM`, `O:VAL_CONTABIL`, `O:VAL_DUPLICATA`, `O:QUANTIDADE`, `O:ZERO` (limites da regra de limitação: `O:VAL_MANUAL_MAX`, `O:VAL_MANUAL_MIN`) |
 | Acessórios | `O:FRETE`, `O:SEGURO`, `O:DESPESAS`, `O:DESCONTO` |
 | ICMS | `O:BASE_ICMS`, `O:VAL_ICMS`, `O:ALQ_ICMS`, `O:ICMS_RETIDO`, `O:ICMS_DESONERADO`, `O:ALQ_ICMSST` |
 | **Serviços (ISS e INSS)** | **`O:DEDUCAO_MATERIAIS`**, **`O:DEDUCAO_SUBEMPREITADA`**, **`O:DEDUCAO_INSS`**, **`O:DEDUCAO_INSS_SUB`** |
 | Simples Nacional | `O:ALQ_SIMPLES_NACIONAL_ISS`, `O:ALQ_SIMPLES_NACIONAL_ICMS` |
 | Outros | `O:ALQ_CPRB`, `O:VAL_CRED_PRESU`, `O:ALQ_CREDPRESU`, operandos "última aquisição" (ressarcimento de ST) |
 
-O ambiente local tem **63 operandos**. Lista completa: `auditar_configurador.sql` ou `SELECT CIN_CODIGO, CIN_DESCR FROM CIN990 WHERE CIN_TREGRA='0'`.
+O ambiente local tem **63 operandos**. Catálogo oficial (106 operandos `O:` e `I:`), com o uso de cada um no nosso trabalho: [`configurador-operandos-catalogo.md`](configurador-operandos-catalogo.md). Lista do ambiente: `auditar_configurador.sql` ou `SELECT CIN_CODIGO, CIN_DESCR FROM CIN990 WHERE CIN_TREGRA='0'`.
 
 ### 2.4 Índices (`I:`)
 | Índice | Para quê | De onde vem |
 |---|---|---|
-| **`I:ALQ_SERVICO`** | **Alíquota do serviço** (ISS) | **Regra de códigos de prestação de serviço**: alíquota padrão + alíquota específica por município (`CIT`) |
+| **`I:ALQ_SERVICO`** | **Alíquota do serviço** (ISS) | **Regra de códigos de prestação de serviço**: alíquota do município (`CIY`) e, na falta dela, alíquota padrão da lei complementar (`CIT`) |
 | `I:ALIQ_NCM` | Alíquota por NCM (mercadoria) | Regra por NCM |
 | `I:MVA`, `I:PAUTA`, `I:MAJORACAO`, `I:PERC_REDUCAO_BASE`, `I:PERC_DIFERIMENTO` | ST, pauta, majoração, redução, diferimento | Regra por NCM |
 | `I:ALIQ_TAB_PROGRESSIVA`, `I:DED_TAB_PROGRESSIVA`, `I:DED_DEPENDENTES` | **IR da pessoa física** (tabela progressiva) | Tabela progressiva e dependentes |
@@ -112,6 +112,27 @@ Outros campos:
 3. Uma única regra de cálculo de ISS atende todos os serviços e municípios. Mudou a alíquota de um município? Altera-se só a tabela de códigos de serviço.
 
 O código do serviço pode ser amarrado ao **perfil de operação** (aba "Código de serviço"), para direcionar regras diferentes por serviço.
+
+### Amarrações do ISS no Configurador (TDN, conferido em 16/12/2026)
+Fontes: TDN "CFGTRIB - Código de Serviço ISS por Perfil de Operação" (pageId 883676152) e "CFGTRIB - Cálculo de Impostos Retidos na Fonte em Prestações de Serviços" (pageId 758506302).
+
+| # | Cadastro | Caminho | O que amarra |
+|---|---|---|---|
+| 1 | Código de serviço (tabela genérica **60**) | SIGACFG > Base de Dados > Dicionário > Tabelas Genéricas | Código municipal do serviço. Para usar a consulta padrão na MATA943, o campo `CIO_CODIGO` precisa da consulta **CCQ** |
+| 2 | **Produto** | Livros Fiscais > Cadastros > Produtos | Código de serviço do ISS no produto (`B1_CODISS`) |
+| 3 | **Tributo** (F2E) | Regras Fiscais > Cadastros > Tributo | ISS, esfera 3 Municipal, espécie 1 Imposto, **Id. Tributo** = vínculo com o ISS do legado |
+| 4 | **Regras de Códigos de Prestação de Serviço** (CIT lei complementar / CIY município) | Regras Fiscais > Cadastros | Código de serviço + tributo ISS + **alíquota padrão** + **alíquota específica por município** (UF, código IBGE). A específica tem prioridade. É daqui que sai o `I:ALQ_SERVICO` |
+| 5 | **Perfil de produto** (F24/F25) | Perfis > Perfil de Produto | Quais produtos entram no cálculo |
+| 6 | **Perfil de operação** (F23/F26) | Perfis > Perfil de Operação | CFOPs + tipos de operação + aba **Código de Serviço** (`CIO_CODISS`): direciona a regra só para aquele serviço |
+| 7 | **Perfil de participante** (F22) | Perfis > Perfil de Participante | Clientes (saída) ou fornecedores (entrada) |
+| 8 | **Perfil de origem/destino** (F21) | Perfis > Perfil de Origem/Destino | UFs de origem e destino |
+| 9 | **Regra de base** (F27) e **de alíquota** (F28) | Regra de Cálculo Documento Fiscal | Alíquota do ISS: origem **6 Fórmula manual** com `I:ALQ_SERVICO` |
+| 10 | **Regra de escrituração** (CJ2) | Regra de Cálculo Documento Fiscal > Regra de Escrituração | Incidência (1 Tributado), **Total da nota** (1 sem ação; 3 subtrai do total e da duplicata quando retido), tabela CST e CST |
+| 11 | **Regra de cálculo** (F2B) | Regra de Cálculo - Documentos Fiscais | Um por imposto: tributo, vigência, base, alíquota, regra financeira (opcional), arredondamento, mínimo/máximo, apuração, escrituração e os **quatro perfis** |
+
+Pontos de atenção:
+- A documentação não diz se a TES precisa ter o ISS desligado. Testar: com regra ativa para o tributo de Id. Tributo ISS, conferir se o legado (`F4_ISS`) ainda calcula junto. Se calcular os dois, desligar na TES.
+- Retenção do ISS (tomador) vai pela **regra financeira** e pelo "Total da nota" da escrituração, não pela TES.
 
 ## 5. Regra de cálculo – documento fiscal (F2B): recursos avançados
 
