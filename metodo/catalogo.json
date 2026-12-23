@@ -57,7 +57,7 @@
       "nome": "O2C de serviços (contrato → caixa)",
       "icone": "💰",
       "resumo": "Contrato, medição, pedido, NFS-e, título, cobrança, recebimento e contabilização.",
-      "estudos": ["estudos/o2c-servicos-blueprint.md"],
+      "estudos": ["estudos/o2c-servicos-blueprint.md", "estudos/faturamento-protheus12-tdn.md"],
       "skills": ["implantacao-o2c-servicos"],
       "etapas": [
         { "nome": "Levantamento", "objetivo": "Aplicar o questionário L01–L15 e definir o modelo de faturamento.",
@@ -65,7 +65,7 @@
           "entregaveis": ["Questionário respondido", "Modelo de faturamento por tipo de contrato"],
           "prompt": "Vamos fazer o levantamento do O2C do cliente <cliente>. Conduza o questionário L01–L15 e, para cada resposta, aponte a configuração no Protheus." },
         { "nome": "Parametrização", "objetivo": "Cliente, serviço, TES, contratos, NFS-e/TSS, financeiro, LPs.",
-          "ler": ["estudos/o2c-servicos-blueprint.md#4-checklist-de-parametrização"],
+          "ler": ["estudos/o2c-servicos-blueprint.md#4-checklist-de-parametrização", "estudos/faturamento-protheus12-tdn.md"],
           "entregaveis": ["Checklist 4.1–4.5 concluído"] },
         { "nome": "Testes", "objetivo": "T01–T12 conferindo contrato, nota, título e contabilidade.",
           "ler": ["estudos/o2c-servicos-blueprint.md#7-roteiro-de-testes-integrados"],

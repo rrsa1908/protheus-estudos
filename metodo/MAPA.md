@@ -50,14 +50,14 @@ Metodologia geral do projeto: fases, governança, módulos, integrações, contr
 
 Contrato, medição, pedido, NFS-e, título, cobrança, recebimento e contabilização.
 
-**Estudos:** [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md)
+**Estudos:** [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md) · [faturamento-protheus12-tdn.md](../estudos/faturamento-protheus12-tdn.md)
 
 **Skills:** `implantacao-o2c-servicos`
 
 | # | Etapa | Objetivo | Ler | Executar | Entregáveis |
 |---|---|---|---|---|---|
 | 1 | **Levantamento** | Aplicar o questionário L01–L15 e definir o modelo de faturamento. | [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md#3-questionário-de-levantamento-pergunta--impacto-na-configuração)<br>[o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md#2-modelos-de-faturamento-de-serviços-qual-usar) |  | Questionário respondido<br>Modelo de faturamento por tipo de contrato |
-| 2 | **Parametrização** | Cliente, serviço, TES, contratos, NFS-e/TSS, financeiro, LPs. | [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md#4-checklist-de-parametrização) |  | Checklist 4.1–4.5 concluído |
+| 2 | **Parametrização** | Cliente, serviço, TES, contratos, NFS-e/TSS, financeiro, LPs. | [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md#4-checklist-de-parametrização)<br>[faturamento-protheus12-tdn.md](../estudos/faturamento-protheus12-tdn.md) |  | Checklist 4.1–4.5 concluído |
 | 3 | **Testes** | T01–T12 conferindo contrato, nota, título e contabilidade. | [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md#7-roteiro-de-testes-integrados) |  | Evidências T01–T12 |
 | 4 | **Controles e KPIs** | Controles O01–O15 e indicadores (DSO, inadimplência, receita não faturada). | [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md#5-controles-do-o2c)<br>[o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md#6-indicadores-kpis-do-o2c) | Diagnóstico Q01–Q14 | Rotina mensal de controles com dono |
 | 5 | **Diagnóstico (revitalização)** | Rodar Q01–Q14 numa base existente e apresentar os achados. | [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md#9-como-apresentar-o-diagnóstico-ao-cliente)<br>[o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md#8-armadilhas-conhecidas-do-o2c) | Diagnóstico Q01–Q14 | Tabela achado → consulta → leitura → ação |
