@@ -60,7 +60,7 @@ Mostrar ao Robson a lista de fontes e perguntar se pode compilar. Depois, uma de
 - Erro de **acesso exclusivo ao RPO**: o REST e os jobs prendem o RPO. A cópia `appserver.ini.excl_exp2611` (sem REST/jobs) existe para isso. Trocar o ini e reiniciar o AppServer só com confirmação, e voltar o ini normal depois (`appserver.ini.normal_exp2611`).
 
 ### 7. Testar
-- SmartClient HTML: http://localhost:8099, programa inicial **SIGAMDI**, usuário `Administrador`, grupo 99, filial 01, módulo da rotina (ex.: 01 Ativo Fixo, 34 Contabilidade Gerencial).
+- SmartClient HTML: https://localhost:1257/webapp/ (desde o WebApp 10.2.5 a 8099 só mostra um aviso de mudança de porta), programa inicial **SIGAMDI**, usuário `Administrador`, grupo 99, filial 01, módulo da rotina (ex.: 01 Ativo Fixo, 34 Contabilidade Gerencial).
   - O Configurador não abre pela troca de módulo: usar o programa inicial **SIGACFG**.
   - Recarregar a página deixa a thread anterior órfã no AppServer (não há `InactiveTimeout`).
 - Erros de execução: `C:\TOTVS\ERP\Protheus_Data\system\error.log`. REST: testar `http://localhost:8080/rest/...`.

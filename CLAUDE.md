@@ -15,9 +15,9 @@ Responda sempre em português e chame o usuário de Robson.
 - Se não existir `C:\TOTVS\Erp`, esta máquina é o **notebook 2**: não há Protheus local (não rodar `sqlcmd` nem procurar o AppServer); o trabalho é só nos ambientes cloud dos clientes desta máquina. A seção "Ambiente" abaixo vale só para o notebook 1.
 
 ## Ambiente
-- AppServer: `C:\TOTVS\Erp\Protheus\appserver\appserver.exe`, executado com `-console` (o serviço `.TOTVS_PROTHEUS` fica parado). Versão 24.3.1.9, build 7.00.240223P-20260715. Release 12.1.2510.
+- AppServer: `C:\TOTVS\Erp\Protheus\appserver\appserver.exe`, executado pelo serviço `.TOTVS_PROTHEUS` (parar/iniciar exige administrador; `-console` só em manutenção). Versão 24.3.1.11, build 7.00.240223P-20261125. Release 12.1.2510.
 - appserver.ini: um ambiente, `ENVIRONMENT`. RootPath `C:\TOTVS\ERP\Protheus_Data`, StartPath `\system\`, SourcePath `C:\TOTVS\ERP\Protheus\apo\2510`, RPO custom `apo\mycustom.rpo`. Cópias: `appserver.ini.normal_exp2611` (normal) e `appserver.ini.excl_exp2611` (exclusivo: sem REST/jobs, para patch).
-- Portas: TCP/TDS **1257** (multiprotocolo) · SmartClient HTML **8099** (http://localhost:8099) · REST **8080** (`/rest`) · WebAgent 21021 · DBAccess **7890** · License Server Virtual 5555.
+- Portas: TCP/TDS **1257** (multiprotocolo) · SmartClient HTML na própria **1257** (https://localhost:1257/webapp/; desde o WebApp 10.2.5 a 8099 só mostra um aviso de mudança de porta) · REST **8080** (`/rest`) · WebAgent 21021 · DBAccess **7890** · License Server Virtual 5555.
 - Banco: MSSQL local, database `TOTVS`, tabelas com sufixo `990` (Grupo **99 – TESTE**, Filial **01 – MATRIZ**). Para ler: `sqlcmd -S localhost -E -d TOTVS -W -Q "..."` (filtrar `D_E_L_E_T_=' '`).
 - Dicionário de dados: fica no banco **com o sufixo 990** (`SX2990`, `SX3990`, `SIX990`, `SX6990`...). As tabelas sem sufixo (`SX3` etc.) existem mas estão praticamente vazias (a `SX3` tem 7 registros). Use o sufixo 990 mesmo quando a skill `data-dictionary-lookup` mandar usar a tabela sem sufixo. Nos nomes de coluna, maiúsculas e minúsculas não fazem diferença no MSSQL.
 - Ativo Fixo: a SN1 (`SN1990`, 407 bens) é o cadastro; as contas contábeis e os valores de depreciação ficam na SN3.
@@ -62,6 +62,9 @@ Responda sempre em português e chame o usuário de Robson.
 ## Repositório git
 - `C:\TOTVS` é repositório git, ligado ao GitHub privado `rrsa1908/protheus-estudos` (branch `main`). O `.gitignore` ignora tudo e só libera `estudos/`, `tools/`, `fontes/`, `.github/`, `CLAUDE.md`, `README.md`. O `auth.ini` nunca vai para o git.
 - O push é feito pelo Terminal do app (o login do GitHub abre no navegador). O shell do Claude não consegue abrir esse login.
+
+## Atualização 23/12/2026 (estado atual)
+- Procedimento: `C:\TOTVS\estudos\procedimentos-20261223.md`. AppServer 24.3.1.11, WebApp 10.2.5, LIB ONCA 20261123 (pacote 09/12), SmartLink 2.7.7, Central de Atualizações 2.9.5, expedição contínua de dez/2026 (28 patches, 19 UPDDISTR). Scripts `*_exp2612.sh` em `tools\virada` e `tools\tds`.
 
 ## Virada e atualização 28/11/2026
 - Procedimento completo: `C:\TOTVS\estudos\procedimentos-20261128.md`. Log: `C:\TOTVS\tools\virada\virada.log`.
