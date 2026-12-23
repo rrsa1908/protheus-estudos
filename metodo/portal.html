@@ -121,7 +121,7 @@
       "nome": "O2C de serviços (contrato → caixa)",
       "icone": "💰",
       "resumo": "Contrato, medição, pedido, NFS-e, título, cobrança, recebimento e contabilização.",
-      "estudos": ["estudos/o2c-servicos-blueprint.md", "estudos/faturamento-protheus12-tdn.md"],
+      "estudos": ["estudos/o2c-servicos-blueprint.md", "estudos/faturamento-protheus12-tdn.md", "estudos/fiscal-protheus12-tdn.md"],
       "skills": ["implantacao-o2c-servicos"],
       "etapas": [
         { "nome": "Levantamento", "objetivo": "Aplicar o questionário L01–L15 e definir o modelo de faturamento.",
@@ -182,11 +182,11 @@
       "nome": "Obrigações fiscais",
       "icone": "🧾",
       "resumo": "NFS-e, ISS, EFD-Contribuições, Reinf, DCTFWeb, ECD, ECF e reforma: simulação em 3 níveis.",
-      "estudos": ["estudos/obrigacoes-fiscais-implantacao.md", "estudos/taf-como-funciona.md"],
+      "estudos": ["estudos/obrigacoes-fiscais-implantacao.md", "estudos/taf-como-funciona.md", "estudos/fiscal-protheus12-tdn.md"],
       "skills": ["implantacao-dados"],
       "etapas": [
         { "nome": "Mapeamento", "objetivo": "Quais obrigações o cliente entrega, onde se geram e de onde vêm os dados.",
-          "ler": ["estudos/obrigacoes-fiscais-implantacao.md#2-mapa-das-obrigações-de-uma-empresa-de-serviços"],
+          "ler": ["estudos/obrigacoes-fiscais-implantacao.md#2-mapa-das-obrigações-de-uma-empresa-de-serviços", "estudos/fiscal-protheus12-tdn.md"],
           "entregaveis": ["Mapa de obrigações com responsável (conferir prazos no calendário oficial)"] },
         { "nome": "Prontidão (nível 1)", "objetivo": "Campos exigidos preenchidos antes da primeira entrega.",
           "executar": [ { "desc": "Simulação S01–S10", "cmd": "sqlcmd -S <servidor> -E -d <banco> -W -s \"|\" -f 65001 -i C:\\TOTVS\\tools\\migracao\\simular_obrigacoes.sql -v SUF=<sufixo>" } ],
@@ -207,7 +207,7 @@
       "nome": "Configurador de Tributos e reforma",
       "icone": "⚖️",
       "resumo": "Regras por perfis, fórmulas de base e alíquota, CBS/IBS, RAD, vigências 2026–2033.",
-      "estudos": ["estudos/configurador-tributos-reforma.md", "estudos/configurador-tributos-formulas.md"],
+      "estudos": ["estudos/configurador-tributos-reforma.md", "estudos/configurador-tributos-formulas.md", "estudos/fiscal-protheus12-tdn.md"],
       "skills": [],
       "etapas": [
         { "nome": "Tributos e perfis", "objetivo": "Cadastrar tributos (F2E) e perfis de produto, operação, participante e UF.",
@@ -228,7 +228,7 @@
           "ler": ["estudos/configurador-tributos-formulas.md#9-auditoria-da-configuração-auditar_configuradorsql"],
           "entregaveis": ["Relatório de auditoria (sem dados no git)"] },
         { "nome": "Virada 2027", "objetivo": "Nova vigência de CBS/IBS, fim de PIS/COFINS, CJ2_STOTNF = 6.",
-          "ler": ["estudos/configurador-tributos-reforma.md#3-a-reforma-tributária-em-uma-página"],
+          "ler": ["estudos/configurador-tributos-reforma.md#3-a-reforma-tributária-em-uma-página", "estudos/fiscal-protheus12-tdn.md"],
           "entregaveis": ["Regras com vigência 01/01/2027 testadas"] }
       ]
     },

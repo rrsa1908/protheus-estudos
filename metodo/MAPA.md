@@ -50,7 +50,7 @@ Metodologia geral do projeto: fases, governança, módulos, integrações, contr
 
 Contrato, medição, pedido, NFS-e, título, cobrança, recebimento e contabilização.
 
-**Estudos:** [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md) · [faturamento-protheus12-tdn.md](../estudos/faturamento-protheus12-tdn.md)
+**Estudos:** [o2c-servicos-blueprint.md](../estudos/o2c-servicos-blueprint.md) · [faturamento-protheus12-tdn.md](../estudos/faturamento-protheus12-tdn.md) · [fiscal-protheus12-tdn.md](../estudos/fiscal-protheus12-tdn.md)
 
 **Skills:** `implantacao-o2c-servicos`
 
@@ -85,13 +85,13 @@ Ondas por dependência, layouts do dicionário, higienização, ensaios E1–E3,
 
 NFS-e, ISS, EFD-Contribuições, Reinf, DCTFWeb, ECD, ECF e reforma: simulação em 3 níveis.
 
-**Estudos:** [obrigacoes-fiscais-implantacao.md](../estudos/obrigacoes-fiscais-implantacao.md) · [taf-como-funciona.md](../estudos/taf-como-funciona.md)
+**Estudos:** [obrigacoes-fiscais-implantacao.md](../estudos/obrigacoes-fiscais-implantacao.md) · [taf-como-funciona.md](../estudos/taf-como-funciona.md) · [fiscal-protheus12-tdn.md](../estudos/fiscal-protheus12-tdn.md)
 
 **Skills:** `implantacao-dados`
 
 | # | Etapa | Objetivo | Ler | Executar | Entregáveis |
 |---|---|---|---|---|---|
-| 1 | **Mapeamento** | Quais obrigações o cliente entrega, onde se geram e de onde vêm os dados. | [obrigacoes-fiscais-implantacao.md](../estudos/obrigacoes-fiscais-implantacao.md#2-mapa-das-obrigações-de-uma-empresa-de-serviços) |  | Mapa de obrigações com responsável (conferir prazos no calendário oficial) |
+| 1 | **Mapeamento** | Quais obrigações o cliente entrega, onde se geram e de onde vêm os dados. | [obrigacoes-fiscais-implantacao.md](../estudos/obrigacoes-fiscais-implantacao.md#2-mapa-das-obrigações-de-uma-empresa-de-serviços)<br>[fiscal-protheus12-tdn.md](../estudos/fiscal-protheus12-tdn.md) |  | Mapa de obrigações com responsável (conferir prazos no calendário oficial) |
 | 2 | **Prontidão (nível 1)** | Campos exigidos preenchidos antes da primeira entrega. | [obrigacoes-fiscais-implantacao.md](../estudos/obrigacoes-fiscais-implantacao.md#4-simulação-em-três-níveis) | Simulação S01–S10 | Pendências por obrigação com dono |
 | 3 | **Geração e validação (nível 2)** | Gerar arquivo real com um mês de homologação e passar no PVA/validador. |  |  | Arquivos validados (EFD-Contribuições, ECD, SPED) |
 | 4 | **Transmissão em teste (nível 3)** | Ambiente de testes do governo (Reinf/eSocial produção restrita). | [taf-como-funciona.md](../estudos/taf-como-funciona.md#5-períodos-do-reinf) |  | Recibos/totalizadores de teste |
@@ -102,7 +102,7 @@ NFS-e, ISS, EFD-Contribuições, Reinf, DCTFWeb, ECD, ECF e reforma: simulação
 
 Regras por perfis, fórmulas de base e alíquota, CBS/IBS, RAD, vigências 2026–2033.
 
-**Estudos:** [configurador-tributos-reforma.md](../estudos/configurador-tributos-reforma.md) · [configurador-tributos-formulas.md](../estudos/configurador-tributos-formulas.md)
+**Estudos:** [configurador-tributos-reforma.md](../estudos/configurador-tributos-reforma.md) · [configurador-tributos-formulas.md](../estudos/configurador-tributos-formulas.md) · [fiscal-protheus12-tdn.md](../estudos/fiscal-protheus12-tdn.md)
 
 | # | Etapa | Objetivo | Ler | Executar | Entregáveis |
 |---|---|---|---|---|---|
@@ -111,7 +111,7 @@ Regras por perfis, fórmulas de base e alíquota, CBS/IBS, RAD, vigências 2026�
 | 3 | **Regra de cálculo e escrituração** | Amarrar base, alíquota, perfis, vigência, escrituração e regra financeira (RAD). | [configurador-tributos-formulas.md](../estudos/configurador-tributos-formulas.md#5-regra-de-cálculo--documento-fiscal-f2b-recursos-avançados)<br>[configurador-tributos-reforma.md](../estudos/configurador-tributos-reforma.md#4-configuração-do-cbsibs-o-caminho-oficial)<br>[tributos-rad-ibs-cbs.md](../estudos/manuais/tributos-rad-ibs-cbs.md) |  | Regras em status 'Em teste' |
 | 4 | **Testes e aprovação** | Simular no pedido, conferir no FISSV022, aprovar. | [configurador-tributos-formulas.md](../estudos/configurador-tributos-formulas.md#8-como-validar-uma-fórmula-memória-de-cálculo)<br>[configurador-tributos-reforma.md](../estudos/configurador-tributos-reforma.md#63-matriz-mínima-de-cenários-de-teste-empresa-de-serviços) |  | Regras 'Aprovadas' com evidência |
 | 5 | **Auditoria** | C01–C08: códigos a descontinuar, sem escrituração, em teste, vigência sobreposta. | [configurador-tributos-formulas.md](../estudos/configurador-tributos-formulas.md#9-auditoria-da-configuração-auditar_configuradorsql) | Auditoria do Configurador | Relatório de auditoria (sem dados no git) |
-| 6 | **Virada 2027** | Nova vigência de CBS/IBS, fim de PIS/COFINS, CJ2_STOTNF = 6. | [configurador-tributos-reforma.md](../estudos/configurador-tributos-reforma.md#3-a-reforma-tributária-em-uma-página) |  | Regras com vigência 01/01/2027 testadas |
+| 6 | **Virada 2027** | Nova vigência de CBS/IBS, fim de PIS/COFINS, CJ2_STOTNF = 6. | [configurador-tributos-reforma.md](../estudos/configurador-tributos-reforma.md#3-a-reforma-tributária-em-uma-página)<br>[fiscal-protheus12-tdn.md](../estudos/fiscal-protheus12-tdn.md) |  | Regras com vigência 01/01/2027 testadas |
 
 <a id="taf"></a>
 ## 📡 TAF (TOTVS Automação Fiscal)

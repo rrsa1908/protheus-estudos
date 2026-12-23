@@ -132,6 +132,8 @@ Aba "Pol. Tributo" do Perfil de Operação (CI6/CI7): para um tipo de nota vincu
 
 ## 4. Pendências da leitura (retomar com pausa entre acessos)
 
+> **23/12/2026:** a leitura integral do TDN do Fiscal cobriu os itens 1, 3, 4 e 5 (IndOp, IPM, Mensagens e o checklist de compra governamental da FAQ 1139409284) e as partes do INSS com teto (1136718749). Ver `estudos/fiscal-protheus12-tdn.md` §5.3 e §5.4. Continuam abertos o item 2 (integração dos tributos legados, 960010301), o `CI7_MODO`, o fim do Simulador Comparativo e a página própria do Ente Governamental.
+
 1. Indicadores da Operação – IndOp (1016684365).
 2. Integração dos tributos legados (960010301).
 3. Cadastro e Apuração Código IPM (979039175).
